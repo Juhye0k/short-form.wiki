@@ -1,0 +1,9 @@
+# 현황과 문서 관리
+
+[위키 홈](https://github.com/Juhye0k/short-form/wiki/Home)
+
+검증 증거, 미결정 질문과 문서 변경 규칙을 관리한다.
+
+- [구현 현황과 검증 기록](https://github.com/Juhye0k/short-form/wiki/07-governance-status)
+- [미결정 사항과 결정 시점](https://github.com/Juhye0k/short-form/wiki/07-governance-open-decisions)
+- [위키 작성·변경 규칙](https://github.com/Juhye0k/short-form/wiki/07-governance-document-guide)
