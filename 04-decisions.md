@@ -7,3 +7,4 @@
 - [ADR-001 — Python과 FastAPI 선택](https://github.com/Juhye0k/short-form/wiki/04-decisions-adr-001-python-runtime)
 - [ADR-002 — PostgreSQL과 파일 저장 분리](https://github.com/Juhye0k/short-form/wiki/04-decisions-adr-002-postgresql-storage)
 - [ADR-003 — Redis 브로커와 Celery 워커](https://github.com/Juhye0k/short-form/wiki/04-decisions-adr-003-redis-celery)
+- [ADR-004 — 전사 기반 추천과 제공자 분리](https://github.com/Juhye0k/short-form/wiki/04-decisions-adr-004-transcript-recommendations)

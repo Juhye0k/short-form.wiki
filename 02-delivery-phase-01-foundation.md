@@ -20,11 +20,11 @@ AI와 사람이 같은 환경·검사 명령을 사용하고 외부 구성 요�
 
 | 산출물 | 파일 |
 |---|---|
-| 작업 규칙 | [AGENTS.md](https://github.com/Juhye0k/short-form/blob/aa99dea/AGENTS.md) |
-| 의존성 고정 | [pyproject.toml](https://github.com/Juhye0k/short-form/blob/aa99dea/pyproject.toml), [uv.lock](https://github.com/Juhye0k/short-form/blob/aa99dea/uv.lock) |
-| 로컬 실행 | [compose.yaml](https://github.com/Juhye0k/short-form/blob/aa99dea/compose.yaml), [Dockerfile](https://github.com/Juhye0k/short-form/blob/aa99dea/Dockerfile) |
-| 검사 진입점 | [verify.py](https://github.com/Juhye0k/short-form/blob/aa99dea/scripts/verify.py) |
-| CI | [ci.yml](https://github.com/Juhye0k/short-form/blob/aa99dea/.github/workflows/ci.yml) |
+| 작업 규칙 | [AGENTS.md](https://github.com/Juhye0k/short-form/blob/413b412/AGENTS.md) |
+| 의존성 고정 | [pyproject.toml](https://github.com/Juhye0k/short-form/blob/413b412/pyproject.toml), [uv.lock](https://github.com/Juhye0k/short-form/blob/413b412/uv.lock) |
+| 로컬 실행 | [compose.yaml](https://github.com/Juhye0k/short-form/blob/413b412/compose.yaml), [Dockerfile](https://github.com/Juhye0k/short-form/blob/413b412/Dockerfile) |
+| 검사 진입점 | [verify.py](https://github.com/Juhye0k/short-form/blob/413b412/scripts/verify.py) |
+| CI | [ci.yml](https://github.com/Juhye0k/short-form/blob/413b412/.github/workflows/ci.yml) |
 | 구조 그림 | [아키텍처 SVG](https://raw.githubusercontent.com/wiki/Juhye0k/short-form/images/architecture.svg) |
 
 ## 검증 결과

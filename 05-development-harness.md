@@ -10,7 +10,7 @@
 
 ## 처음 읽는 순서
 
-1. [작업 규칙](https://github.com/Juhye0k/short-form/blob/aa99dea/AGENTS.md)과 [작업 절차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-workflow)
+1. [작업 규칙](https://github.com/Juhye0k/short-form/blob/413b412/AGENTS.md)과 [작업 절차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-workflow)
 2. [요구사항과 검사 연결](https://github.com/Juhye0k/short-form/wiki/05-development-harness-requirements-map)
 3. [검증 절차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-verification)와 [리뷰·완료 기준](https://github.com/Juhye0k/short-form/wiki/05-development-harness-review)
 4. [실패와 개선 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-changes)
@@ -19,15 +19,15 @@
 
 | 변경 목적 | 기준 파일 | 함께 확인할 곳 |
 |---|---|---|
-| AI의 작업 범위·판단·완료 규칙 | [AGENTS.md](https://github.com/Juhye0k/short-form/blob/aa99dea/AGENTS.md) | 작업 절차; 상세 명령은 복제하지 않음 |
+| AI의 작업 범위·판단·완료 규칙 | [AGENTS.md](https://github.com/Juhye0k/short-form/blob/413b412/AGENTS.md) | 작업 절차; 상세 명령은 복제하지 않음 |
 | 작업 시작·검사·보고 순서 | [workflow.md](https://github.com/Juhye0k/short-form/wiki/05-development-harness-workflow) | AGENTS.md의 안내 |
-| 제품 요구사항·허용 오차 | [영상 계약](https://github.com/Juhye0k/short-form/wiki/05-development-video-extraction), [domain](https://github.com/Juhye0k/short-form/blob/aa99dea/app/domain/video.py) | 연결표·해당 테스트; 문서만 바꿔 검사를 약화하지 않음 |
-| 회귀 검사 추가·분류 | [tests](https://github.com/Juhye0k/short-form/blob/aa99dea/tests/README.md) | 연결표·검증 절차 |
-| 공통 검사 명령 | [verify.py](https://github.com/Juhye0k/short-form/blob/aa99dea/scripts/verify.py) | CI와 검증 절차 |
-| CI 환경·필수 실행 단계 | [ci.yml](https://github.com/Juhye0k/short-form/blob/aa99dea/.github/workflows/ci.yml) | 로컬 검사와의 차이·권한 |
-| Python 의존성 | [pyproject.toml](https://github.com/Juhye0k/short-form/blob/aa99dea/pyproject.toml), [uv.lock](https://github.com/Juhye0k/short-form/blob/aa99dea/uv.lock) | uv로 함께 갱신 |
+| 제품 요구사항·허용 오차 | [영상 계약](https://github.com/Juhye0k/short-form/wiki/05-development-video-extraction), [domain](https://github.com/Juhye0k/short-form/blob/413b412/app/domain/video.py) | 연결표·해당 테스트; 문서만 바꿔 검사를 약화하지 않음 |
+| 회귀 검사 추가·분류 | [tests](https://github.com/Juhye0k/short-form/blob/413b412/tests/README.md) | 연결표·검증 절차 |
+| 공통 검사 명령 | [verify.py](https://github.com/Juhye0k/short-form/blob/413b412/scripts/verify.py) | CI와 검증 절차 |
+| CI 환경·필수 실행 단계 | [ci.yml](https://github.com/Juhye0k/short-form/blob/413b412/.github/workflows/ci.yml) | 로컬 검사와의 차이·권한 |
+| Python 의존성 | [pyproject.toml](https://github.com/Juhye0k/short-form/blob/413b412/pyproject.toml), [uv.lock](https://github.com/Juhye0k/short-form/blob/413b412/uv.lock) | uv로 함께 갱신 |
 | 외부 도구 설치 | [영상 실행 안내](https://github.com/Juhye0k/short-form/wiki/05-development-video-extraction) | 로컬·CI의 FFmpeg 차이와 검증 기록 |
-| 리뷰·완료 보고 | [review.md](https://github.com/Juhye0k/short-form/wiki/05-development-harness-review), [PR 양식](https://github.com/Juhye0k/short-form/blob/aa99dea/.github/pull_request_template.md) | 실행·미실행 검사의 근거 |
+| 리뷰·완료 보고 | [review.md](https://github.com/Juhye0k/short-form/wiki/05-development-harness-review), [PR 양식](https://github.com/Juhye0k/short-form/blob/413b412/.github/pull_request_template.md) | 실행·미실행 검사의 근거 |
 | 반복 실패를 막는 개선 | [changes](https://github.com/Juhye0k/short-form/wiki/05-development-harness-changes) | 재현 검사·관련 요구사항 |
 
 ## 제품 구현과의 경계
