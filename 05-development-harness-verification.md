@@ -29,7 +29,7 @@ uv run python scripts/verify.py
 
 ## 검사 선택 실행
 
-검사 파일의 배치와 선택 실행은 [tests 안내](https://github.com/Juhye0k/short-form/blob/32e992c/tests/README.md)를 참고한다. `pytest tests/unit`, `pytest tests/process`, `pytest tests/media`로 각각 실행할 수 있다. 전체 수집은 `uv run python -m pytest --collect-only -q`로 확인한다. `integration` 마커와 기본 검사 제외 규칙은 유지한다.
+검사 파일의 배치와 선택 실행은 [tests 안내](https://github.com/Juhye0k/short-form/blob/aa99dea/tests/README.md)를 참고한다. `pytest tests/unit`, `pytest tests/process`, `pytest tests/media`로 각각 실행할 수 있다. 전체 수집은 `uv run python -m pytest --collect-only -q`로 확인한다. `integration` 마커와 기본 검사 제외 규칙은 유지한다.
 
 ## 실제 워커 통합 검사 — 격리 환경
 
@@ -43,6 +43,8 @@ docker compose -f compose.integration.yaml down --volumes
 마지막 명령은 `shortform-integration` 전용 테스트 볼륨만 정리한다. 일반 개발 Compose에 `down --volumes`를 실행하지 않는다. 테스트 환경은 호스트 포트를 열지 않고 개발 DB·Redis·영상 볼륨을 공유하지 않는다.
 
 통합 이미지에는 tests와 개발 의존성을 포함한다. 일반 production 이미지는 포함하지 않는다. 테스트 워커는 다운로드만 합성 영상 복사로 대체하며 실제 HTTP·DB·Redis·Celery·FFmpeg·다운로드를 검사한다. `RUN_INTEGRATION=1`은 DB/진단, `RUN_VIDEO_INTEGRATION=1`은 이 전용 워커가 필요한 영상 흐름을 활성화한다.
+
+VIDEO-003부터 같은 runner가 Playwright Chromium 브라우저 검사도 실행한다. 테스트 이미지에 Chromium·시스템 라이브러리를 설치하며 production 이미지에는 추가하지 않는다. 실제 영상 흐름과 오류 응답 대역을 분리해 새로고침·중복 제출·통신 오류·미리보기·다운로드를 검증한다.
 
 ## CI와 검사 증거
 

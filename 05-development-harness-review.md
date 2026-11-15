@@ -40,4 +40,4 @@ AI의 '문제없음' 의견은 테스트나 사람의 검토를 대체하지 않
 
 ## PR 설명
 
-[저장소 양식](https://github.com/Juhye0k/short-form/blob/32e992c/.github/pull_request_template.md)을 사용해 문제·변경·검증·남은 위험을 기술한다. 실패했던 접근을 시간순으로 나열하기보다 최종 동작과 판단 근거를 적는다.
+[저장소 양식](https://github.com/Juhye0k/short-form/blob/aa99dea/.github/pull_request_template.md)을 사용해 문제·변경·검증·남은 위험을 기술한다. 실패했던 접근을 시간순으로 나열하기보다 최종 동작과 판단 근거를 적는다.

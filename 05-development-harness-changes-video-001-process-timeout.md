@@ -14,8 +14,8 @@ Windows 로컬 검사에서 부모 Python이 자식을 실행하도록 했다. �
 
 기존 구현은 `taskkill /T /F` 결과를 확인하지 않은 채 부모 종료를 기다렸다. 관측된 사실은 자식 종료 실패이며, 당시 OS가 taskkill을 실패시킨 구체적인 이유는 확인하지 않았다.
 
-- 제품 코드: [process adapter](https://github.com/Juhye0k/short-form/blob/32e992c/app/adapters/process.py)의 Windows 종료 처리를 psutil로 변경했다. 부모·자식을 일시 중지한 후 자식부터 종료하고 종료 여부를 확인한다. 확인 실패는 별도 오류로 구분한다.
-- 하네스: [test_process.py](https://github.com/Juhye0k/short-form/blob/32e992c/tests/process/test_process.py)의 `test_timeout_kills_descendants`를 회귀 검사로 유지한다. 기대 결과를 바꾸거나 검사를 비활성화하지 않았다.
+- 제품 코드: [process adapter](https://github.com/Juhye0k/short-form/blob/aa99dea/app/adapters/process.py)의 Windows 종료 처리를 psutil로 변경했다. 부모·자식을 일시 중지한 후 자식부터 종료하고 종료 여부를 확인한다. 확인 실패는 별도 오류로 구분한다.
+- 하네스: [test_process.py](https://github.com/Juhye0k/short-form/blob/aa99dea/tests/process/test_process.py)의 `test_timeout_kills_descendants`를 회귀 검사로 유지한다. 기대 결과를 바꾸거나 검사를 비활성화하지 않았다.
 
 ## 검증 근거와 제한
 

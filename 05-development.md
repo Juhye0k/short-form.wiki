@@ -10,6 +10,7 @@
 - [검증 계층과 실행 방법](https://github.com/Juhye0k/short-form/wiki/05-development-harness-verification)
 - [링크에서 10초 영상 추출](https://github.com/Juhye0k/short-form/wiki/05-development-video-extraction)
 - [비동기 10초 추출과 중단 처리](https://github.com/Juhye0k/short-form/wiki/05-development-async-video-jobs)
+- [웹 영상 추출과 브라우저 검증 — VIDEO-003](https://github.com/Juhye0k/short-form/wiki/05-development-web-video-extraction)
 - [VIDEO-002 요구사항과 검증](https://github.com/Juhye0k/short-form/wiki/05-development-harness-video-002-requirements)
 - [코드 리뷰와 완료 기준](https://github.com/Juhye0k/short-form/wiki/05-development-harness-review)
 - [요구사항과 검사 연결](https://github.com/Juhye0k/short-form/wiki/05-development-harness-requirements-map)
