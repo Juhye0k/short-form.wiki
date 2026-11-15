@@ -6,7 +6,7 @@
 
 ## 범위
 
-영상 URL과 시작 시간을 등록하면 작업 번호를 즉시 받는다. 워커가 기존 VIDEO-001 서비스를 호출하고, 사용자는 상태를 조회한 후 검증된 MP4를 내려받는다. AI 추천·자막 편집·SNS·인증·자동 재시도는 포함하지 않는다. 현재 코드는 `feat/video-002-async-extraction`의 로컬 변경이며 Wiki 게시와 코드 원격 반영은 별개다.
+영상 URL과 시작 시간을 등록하면 작업 번호를 즉시 받는다. 워커가 기존 VIDEO-001 서비스를 호출하고, 사용자는 상태를 조회한 후 검증된 MP4를 내려받는다. AI 추천·자막 편집·SNS·인증·자동 재시도는 포함하지 않는다. 코드 기준은 `feat/video-002-async-extraction`이며 main 병합·운영 배포와 구분한다. [작업 기록](https://github.com/Juhye0k/short-form/wiki/07-governance-video-002-work-log)에서 게시·검증 근거를 확인한다.
 
 ## 실행
 

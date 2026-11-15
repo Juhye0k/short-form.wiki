@@ -29,7 +29,7 @@ uv run python scripts/verify.py
 
 ## 검사 선택 실행
 
-검사 파일의 배치와 선택 실행은 tests 안내 (`tests/README.md`, 로컬 구현 파일)를 참고한다. `pytest tests/unit`, `pytest tests/process`, `pytest tests/media`로 각각 실행할 수 있다. 전체 수집은 `uv run python -m pytest --collect-only -q`로 확인한다. `integration` 마커와 기본 검사 제외 규칙은 유지한다.
+검사 파일의 배치와 선택 실행은 [tests 안내](https://github.com/Juhye0k/short-form/blob/32e992c/tests/README.md)를 참고한다. `pytest tests/unit`, `pytest tests/process`, `pytest tests/media`로 각각 실행할 수 있다. 전체 수집은 `uv run python -m pytest --collect-only -q`로 확인한다. `integration` 마커와 기본 검사 제외 규칙은 유지한다.
 
 ## 실제 워커 통합 검사 — 격리 환경
 

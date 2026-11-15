@@ -4,7 +4,7 @@
 
 롱폼 영상에서 복수 하이라이트를 추천하고, 사용자가 자막을 수정해 숏폼으로 출력하는 서비스를 만든다. 개발 과정에서는 AI 코딩 에이전트의 변경을 검증할 하네스도 함께 개선한다.
 
-**현재는 링크에서 10초를 추출하는 CLI와 비동기 접수·조회·다운로드 API가 로컬 기능 브랜치에 구현되어 있다.** 실제 AI·웹 화면·SNS·운영 배포·자동 복구는 아직 없다. [비동기 실행 안내](https://github.com/Juhye0k/short-form/wiki/05-development-async-video-jobs)에서 실행할 수 있다. Wiki 게시와 코드 원격 반영은 별개이며 [현황](https://github.com/Juhye0k/short-form/wiki/07-governance-status)에서 검증 범위를 확인한다.
+**현재는 링크에서 10초를 추출하는 CLI와 비동기 접수·조회·다운로드 API가 기능 브랜치에 구현되어 있다.** 실제 AI·웹 화면·SNS·운영 배포·자동 복구는 아직 없다. [비동기 실행 안내](https://github.com/Juhye0k/short-form/wiki/05-development-async-video-jobs)에서 실행할 수 있다. [작업 기록](https://github.com/Juhye0k/short-form/wiki/07-governance-video-002-work-log)과 [현황](https://github.com/Juhye0k/short-form/wiki/07-governance-status)에서 게시·검증 범위를 확인한다.
 
 공식 문서 열람 위치는 [GitHub Wiki](https://github.com/Juhye0k/short-form/wiki)다. 카테고리별 목차와 사이드바에서 세부 문서를 탐색한다. 코드 저장소의 wiki/ 폴더에는 게시 원본을 보관한다.
 
@@ -42,4 +42,4 @@
 
 구현 사실은 코드·검사 근거와 함께, 계획은 완료 조건과 함께 읽는다. 정하지 않은 공급자·일정·품질 목표는 임의로 확정하지 않는다. 문서를 추가할 때는 [작성 규칙](https://github.com/Juhye0k/short-form/wiki/07-governance-document-guide)을 따른다.
 
-[저장소 README](https://github.com/Juhye0k/short-form/blob/main/README.md) · [작업 규칙](https://github.com/Juhye0k/short-form/blob/main/AGENTS.md) · [아키텍처 SVG](https://raw.githubusercontent.com/wiki/Juhye0k/short-form/images/architecture.svg)
+[저장소 README](https://github.com/Juhye0k/short-form/blob/32e992c/README.md) · [작업 규칙](https://github.com/Juhye0k/short-form/blob/32e992c/AGENTS.md) · [아키텍처 SVG](https://raw.githubusercontent.com/wiki/Juhye0k/short-form/images/architecture.svg)
