@@ -5,7 +5,13 @@
 환경 실행, 검사, AI 협업과 리뷰 절차를 따른다.
 
 - [신입 개발자 시작 안내](https://github.com/Juhye0k/short-form/wiki/05-development-onboarding)
-- [AI와 함께 작업하는 개발 하네스](https://github.com/Juhye0k/short-form/wiki/05-development-harness-workflow)
-- [검증 계층과 실행 방법](https://github.com/Juhye0k/short-form/wiki/05-development-verification)
-- [코드 리뷰와 완료 기준](https://github.com/Juhye0k/short-form/wiki/05-development-review-and-done)
+- [개발 하네스 시작하기](https://github.com/Juhye0k/short-form/wiki/05-development-harness)
+- [AI와 함께 작업하는 절차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-workflow)
+- [검증 계층과 실행 방법](https://github.com/Juhye0k/short-form/wiki/05-development-harness-verification)
+- [링크에서 10초 영상 추출](https://github.com/Juhye0k/short-form/wiki/05-development-video-extraction)
+- [비동기 10초 추출과 중단 처리](https://github.com/Juhye0k/short-form/wiki/05-development-async-video-jobs)
+- [VIDEO-002 요구사항과 검증](https://github.com/Juhye0k/short-form/wiki/05-development-harness-video-002-requirements)
+- [코드 리뷰와 완료 기준](https://github.com/Juhye0k/short-form/wiki/05-development-harness-review)
+- [요구사항과 검사 연결](https://github.com/Juhye0k/short-form/wiki/05-development-harness-requirements-map)
+- [하네스 개선 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-changes)
 - [프로젝트 용어집](https://github.com/Juhye0k/short-form/wiki/05-development-glossary)

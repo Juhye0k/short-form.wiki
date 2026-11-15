@@ -32,7 +32,7 @@ curl.exe http://localhost:8000/health/live
 curl.exe http://localhost:8000/health/ready
 ```
 
-두 상태 API가 200을 반환하는지 확인한다. 문서는 http://localhost:8000/docs 에서 볼 수 있다. 이것만으로 워커 동작이 검증되는 것은 아니다. [통합 검사](https://github.com/Juhye0k/short-form/wiki/05-development-verification)를 추가로 확인한다.
+두 상태 API가 200을 반환하는지 확인한다. 문서는 http://localhost:8000/docs 에서 볼 수 있다. 이것만으로 워커 동작이 검증되는 것은 아니다. [통합 검사](https://github.com/Juhye0k/short-form/wiki/05-development-harness-verification)를 추가로 확인한다.
 
 ## API를 직접 수정하며 실행
 
