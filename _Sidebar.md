@@ -15,3 +15,11 @@
 - [비동기 실행](https://github.com/Juhye0k/short-form/wiki/05-development-async-video-jobs)
 - [Celery 선택 근거](https://github.com/Juhye0k/short-form/wiki/04-decisions-adr-003-redis-celery)
 - [최신 검증 결과](https://github.com/Juhye0k/short-form/wiki/07-governance-status)
+
+- [전사 자동 검수와 사람 판정](https://github.com/Juhye0k/short-form/wiki/05-development-transcript-review)
+
+- [표시 자막 분할과 SRT — VIDEO-005-SUBTITLES](https://github.com/Juhye0k/short-form/wiki/05-development-subtitle-segmentation)
+
+- [YouTube 계정 연결과 확인 후 업로드 — SNS-006](https://github.com/Juhye0k/short-form/wiki/05-development-youtube-upload)
+
+- [Groq 무료 전사·추천 설정](https://github.com/Juhye0k/short-form/wiki/05-development-groq-free-ai)

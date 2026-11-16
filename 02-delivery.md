@@ -11,3 +11,4 @@
 - [3단계 — 샘플 기반 웹 MVP](https://github.com/Juhye0k/short-form/wiki/02-delivery-phase-03-web-mvp)
 - [4단계 — 실제 분석과 품질 평가](https://github.com/Juhye0k/short-form/wiki/02-delivery-phase-04-ai-evaluation)
 - [5단계 — 새 기능과 공개 준비](https://github.com/Juhye0k/short-form/wiki/02-delivery-phase-05-extension)
+- [6단계 — 확인 후 SNS 업로드](https://github.com/Juhye0k/short-form/wiki/02-delivery-phase-06-sns-upload)
