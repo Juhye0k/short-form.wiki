@@ -1,6 +1,6 @@
 # 빠른 숏츠 자막과 웹 검증 — SHORTS-001
 
-> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
+숏츠 자막은 1줄 중심으로 짧게 바꾸되 최대 2줄을 넘기지 않는다. 단어 시간이 검증된 구간만 빠르게 나누고, 시각이 불확실하면 검토 대상으로 남겨 잘못된 완성본 출력을 막는다.
 
 > 상태: 구현·실제 샘플 평가 / 제품 초안 · 기준일: 2026-11-17
 

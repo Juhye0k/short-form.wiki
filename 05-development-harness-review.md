@@ -1,6 +1,6 @@
 # 코드 리뷰와 완료 기준
 
-> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
+리뷰는 변경이 요구사항을 만족하는지와 기존 흐름을 깨뜨리는지 판단하는 단계다. 코드 위치·발생 조건·영향·검증 근거를 함께 제시하고, 검사하지 않은 부분을 완료로 처리하지 않는다.
 
 > 상태: 개발 규칙 · 기준일: 2026-11-15 · 유지관리: 프로젝트 개발자
 
@@ -43,4 +43,4 @@ AI의 '문제없음' 의견은 테스트나 사람의 검토를 대체하지 않
 
 ## PR 설명
 
-[저장소 양식](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/.github/pull_request_template.md)을 사용해 문제·변경·검증·남은 위험을 기술한다. 실패했던 접근을 시간순으로 나열하기보다 최종 동작과 판단 근거를 적는다.
+[저장소 양식](https://github.com/Juhye0k/short-form/blob/main/.github/pull_request_template.md)을 사용해 문제·변경·검증·남은 위험을 기술한다. 실패했던 접근을 시간순으로 나열하기보다 최종 동작과 판단 근거를 적는다.

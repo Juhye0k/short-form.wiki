@@ -1,6 +1,6 @@
 # 개발 하네스 시작하기
 
-> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
+개발 하네스는 AI가 작업 규칙을 따르고, 바꾼 코드의 실패를 테스트·CI·리뷰로 발견하도록 연결한 체계다. 이 문서에서 작업 순서와 파일 위치를 익힌 뒤 작은 변경 하나를 같은 절차로 검증한다.
 
 비동기 작업의 추가 계약은 [VIDEO-002 요구사항과 검증](https://github.com/Juhye0k/short-form/wiki/05-development-harness-video-002-requirements)을 따른다.
 
@@ -12,7 +12,7 @@
 
 ## 처음 읽는 순서
 
-1. [작업 규칙](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/AGENTS.md)과 [작업 절차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-workflow)
+1. [작업 규칙](https://github.com/Juhye0k/short-form/blob/main/AGENTS.md)과 [작업 절차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-workflow)
 2. [요구사항과 검사 연결](https://github.com/Juhye0k/short-form/wiki/05-development-harness-requirements-map)
 3. [검증 절차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-verification)와 [리뷰·완료 기준](https://github.com/Juhye0k/short-form/wiki/05-development-harness-review)
 4. [실패와 개선 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-changes)
@@ -22,15 +22,15 @@
 
 | 변경 목적 | 기준 파일 | 함께 확인할 곳 |
 |---|---|---|
-| AI의 작업 범위·판단·완료 규칙 | [AGENTS.md](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/AGENTS.md) | 작업 절차; 상세 명령은 복제하지 않음 |
+| AI의 작업 범위·판단·완료 규칙 | [AGENTS.md](https://github.com/Juhye0k/short-form/blob/main/AGENTS.md) | 작업 절차; 상세 명령은 복제하지 않음 |
 | 작업 시작·검사·보고 순서 | [workflow.md](https://github.com/Juhye0k/short-form/wiki/05-development-harness-workflow) | AGENTS.md의 안내 |
-| 제품 요구사항·허용 오차 | [영상 계약](https://github.com/Juhye0k/short-form/wiki/05-development-video-extraction), [domain](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/domain/video.py) | 연결표·해당 테스트; 문서만 바꿔 검사를 약화하지 않음 |
-| 회귀 검사 추가·분류 | [tests](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/tests/README.md) | 연결표·검증 절차 |
-| 공통 검사 명령 | [verify.py](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/scripts/verify.py) | CI와 검증 절차 |
-| CI 환경·필수 실행 단계 | [ci.yml](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/.github/workflows/ci.yml) | 로컬 검사와의 차이·권한 |
-| Python 의존성 | [pyproject.toml](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/pyproject.toml), [uv.lock](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/uv.lock) | uv로 함께 갱신 |
+| 제품 요구사항·허용 오차 | [영상 계약](https://github.com/Juhye0k/short-form/wiki/05-development-video-extraction), [domain](https://github.com/Juhye0k/short-form/blob/main/app/domain/video.py) | 연결표·해당 테스트; 문서만 바꿔 검사를 약화하지 않음 |
+| 회귀 검사 추가·분류 | [tests](https://github.com/Juhye0k/short-form/blob/main/tests/README.md) | 연결표·검증 절차 |
+| 공통 검사 명령 | [verify.py](https://github.com/Juhye0k/short-form/blob/main/scripts/verify.py) | CI와 검증 절차 |
+| CI 환경·필수 실행 단계 | [ci.yml](https://github.com/Juhye0k/short-form/blob/main/.github/workflows/ci.yml) | 로컬 검사와의 차이·권한 |
+| Python 의존성 | [pyproject.toml](https://github.com/Juhye0k/short-form/blob/main/pyproject.toml), [uv.lock](https://github.com/Juhye0k/short-form/blob/main/uv.lock) | uv로 함께 갱신 |
 | 외부 도구 설치 | [영상 실행 안내](https://github.com/Juhye0k/short-form/wiki/05-development-video-extraction) | 로컬·CI의 FFmpeg 차이와 검증 기록 |
-| 리뷰·완료 보고 | [review.md](https://github.com/Juhye0k/short-form/wiki/05-development-harness-review), [PR 양식](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/.github/pull_request_template.md) | 실행·미실행 검사의 근거 |
+| 리뷰·완료 보고 | [review.md](https://github.com/Juhye0k/short-form/wiki/05-development-harness-review), [PR 양식](https://github.com/Juhye0k/short-form/blob/main/.github/pull_request_template.md) | 실행·미실행 검사의 근거 |
 | 반복 실패를 막는 개선 | [changes](https://github.com/Juhye0k/short-form/wiki/05-development-harness-changes) | 재현 검사·관련 요구사항 |
 | 사용자 프롬프트·작업 결과·포트폴리오 근거 | [작업 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records), [양식](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-template) | 코드·검사·개선 기록을 작업 ID로 연결 |
 

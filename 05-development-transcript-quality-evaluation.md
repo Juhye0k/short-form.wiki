@@ -1,6 +1,6 @@
 # 전사 품질 평가와 정답 입력 — TR-EVAL-002
 
-> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
+음성 인식 정확도는 원음을 확인한 정답 전사와 비교해 평가한다. 정답이 없으면 길이·시간·누락 같은 구조 검사만 할 수 있으며, 그 결과를 인식 정확도로 표시하지 않는다.
 
 > 상태: 평가 도구·같은 영상의 자동 점검 완료 / 정답 기반 품질 평가는 대기 · 기준일: 2026-11-16
 

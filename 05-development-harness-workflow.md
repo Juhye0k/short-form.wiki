@@ -1,6 +1,6 @@
 # AI와 함께 작업하는 개발 하네스
 
-> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
+요구사항과 완료 조건을 먼저 적고, 작은 변경을 만든 뒤 검사·리뷰·기록으로 끝낸다. 아래 순서에 따라 AI의 작업 범위와 실제 검증 결과를 한 작업 ID에 연결한다.
 
 > 상태: 현재 개발 절차 · 기준일: 2026-11-15 · 유지관리: 프로젝트 개발자
 
@@ -14,11 +14,11 @@
 
 | 구성 | 실제 파일 | 의미 |
 |---|---|---|
-| 작업 지침 | [AGENTS.md](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/AGENTS.md) | 범위·계층·완료 조건 |
-| 환경 | [pyproject.toml](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/pyproject.toml), [uv.lock](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/uv.lock) | 의존성 재현 |
-| 실행 | [compose.yaml](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/compose.yaml) | 프로세스·DB·브로커 연결 |
-| 검사 | [verify.py](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/scripts/verify.py), [tests](https://github.com/Juhye0k/short-form/tree/94f2474a5b971296e0890fe8ecc5d594750fee64/tests) | 실행 가능한 판정 |
-| CI | [ci.yml](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/.github/workflows/ci.yml) | 다른 환경에서 다시 검증 |
+| 작업 지침 | [AGENTS.md](https://github.com/Juhye0k/short-form/blob/main/AGENTS.md) | 범위·계층·완료 조건 |
+| 환경 | [pyproject.toml](https://github.com/Juhye0k/short-form/blob/main/pyproject.toml), [uv.lock](https://github.com/Juhye0k/short-form/blob/main/uv.lock) | 의존성 재현 |
+| 실행 | [compose.yaml](https://github.com/Juhye0k/short-form/blob/main/compose.yaml) | 프로세스·DB·브로커 연결 |
+| 검사 | [verify.py](https://github.com/Juhye0k/short-form/blob/main/scripts/verify.py), [tests](https://github.com/Juhye0k/short-form/tree/main/tests) | 실행 가능한 판정 |
+| CI | [ci.yml](https://github.com/Juhye0k/short-form/blob/main/.github/workflows/ci.yml) | 다른 환경에서 다시 검증 |
 | 리뷰 | [검토 기준](https://github.com/Juhye0k/short-form/wiki/05-development-harness-review) | 자동 검사로 놓치는 영향 확인 |
 
 ## 작업 시작과 종료

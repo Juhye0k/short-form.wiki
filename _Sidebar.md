@@ -1,33 +1,42 @@
 # 프로젝트 문서
 
-[시작 안내](https://github.com/Juhye0k/short-form/wiki)
+[위키 시작하기](https://github.com/Juhye0k/short-form/wiki/Home)
 
-- [제품과 문제 정의](https://github.com/Juhye0k/short-form/wiki/01-product)
-- [단계별 실행 계획](https://github.com/Juhye0k/short-form/wiki/02-delivery)
-- [시스템 설계](https://github.com/Juhye0k/short-form/wiki/03-architecture)
-- [기술 의사결정](https://github.com/Juhye0k/short-form/wiki/04-decisions)
-- [하네스 개선 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-changes)
-- [개발 하네스 시작하기](https://github.com/Juhye0k/short-form/wiki/05-development-harness)
-- [개발과 하네스](https://github.com/Juhye0k/short-form/wiki/05-development)
-- [운영과 비용](https://github.com/Juhye0k/short-form/wiki/06-operations)
-- [현황과 문서 관리](https://github.com/Juhye0k/short-form/wiki/07-governance)
+## 먼저 읽기
 
-- [비동기 실행](https://github.com/Juhye0k/short-form/wiki/05-development-async-video-jobs)
-- [Celery 선택 근거](https://github.com/Juhye0k/short-form/wiki/04-decisions-adr-003-redis-celery)
-- [최신 검증 결과](https://github.com/Juhye0k/short-form/wiki/07-governance-status)
+- [문제와 목표](https://github.com/Juhye0k/short-form/wiki/01-product-problem-definition)
+- [현재 현황](https://github.com/Juhye0k/short-form/wiki/07-governance-status)
+- [다음 작업 순서](https://github.com/Juhye0k/short-form/wiki/02-delivery-roadmap)
+- [입력부터 편집·출력까지](https://github.com/Juhye0k/short-form/wiki/05-development-complete-flow)
 
-- [전사 자동 검수와 사람 판정](https://github.com/Juhye0k/short-form/wiki/05-development-transcript-review)
+## 구조와 개발
 
-- [표시 자막 분할과 SRT — VIDEO-005-SUBTITLES](https://github.com/Juhye0k/short-form/wiki/05-development-subtitle-segmentation)
+- [시스템 구조](https://github.com/Juhye0k/short-form/wiki/03-architecture-system-overview)
+- [요청 처리 과정](https://github.com/Juhye0k/short-form/wiki/03-architecture-runtime-flows)
+- [기술 선택 이유](https://github.com/Juhye0k/short-form/wiki/04-decisions)
+- [개발 문서 찾기](https://github.com/Juhye0k/short-form/wiki/05-development)
+- [처음 환경 실행하기](https://github.com/Juhye0k/short-form/wiki/05-development-onboarding)
+- [하네스 이해하기](https://github.com/Juhye0k/short-form/wiki/05-development-harness)
+- [검증 실행하기](https://github.com/Juhye0k/short-form/wiki/05-development-harness-verification)
 
-- [YouTube 계정 연결과 확인 후 업로드 — SNS-006](https://github.com/Juhye0k/short-form/wiki/05-development-youtube-upload)
+## 기능과 품질
 
-- [Groq 무료 전사·추천 설정](https://github.com/Juhye0k/short-form/wiki/05-development-groq-free-ai)
-
-- [프롬프트·결과 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records)
-
+- [로컬 영상 입력](https://github.com/Juhye0k/short-form/wiki/05-development-local-video-upload)
+- [전사·추천 설정](https://github.com/Juhye0k/short-form/wiki/05-development-groq-free-ai)
+- [빠른 숏츠 자막](https://github.com/Juhye0k/short-form/wiki/05-development-shorts-display-policy)
+- [전사 검수](https://github.com/Juhye0k/short-form/wiki/05-development-transcript-review)
+- [추천 평가](https://github.com/Juhye0k/short-form/wiki/05-development-recommendation-improvement-loop)
+- [YouTube 업로드](https://github.com/Juhye0k/short-form/wiki/05-development-youtube-upload)
 - [Google 로그인·자료 관리](https://github.com/Juhye0k/short-form/wiki/05-development-user-auth-data)
 
-- [숏츠 자막·웹 검증](https://github.com/Juhye0k/short-form/wiki/05-development-shorts-display-policy)
+## 검증 근거와 운영
 
-- [추천 평가·반복 개선](https://github.com/Juhye0k/short-form/wiki/05-development-recommendation-improvement-loop)
+- [실패 경로 검사](https://github.com/Juhye0k/short-form/wiki/05-development-failure-path-testing)
+- [이번 1번: main 통합](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-release-integration)
+- [이번 2번: 실행 환경](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-runtime-release)
+- [이번 3번: 실제 영상](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-real-video-flow)
+- [프롬프트·결과 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records)
+- [실패·개선 이력](https://github.com/Juhye0k/short-form/wiki/05-development-harness-changes)
+- [과거 검증 이력](https://github.com/Juhye0k/short-form/wiki/07-governance-verification-history)
+- [운영·장애 대응](https://github.com/Juhye0k/short-form/wiki/06-operations)
+- [문서 작성 규칙](https://github.com/Juhye0k/short-form/wiki/07-governance-document-guide)

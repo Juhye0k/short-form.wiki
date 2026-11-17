@@ -1,7 +1,6 @@
 # 프롬프트·결과와 포트폴리오 근거 기록
 
-> 게시 원본: [코드 커밋 9f2762e](https://github.com/Juhye0k/short-form/commit/9f2762e81472e4a18ad744e1cd3654547b6419fd) · main · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44105330718)의 checks·integration 통과. 실계정 로그인 검증은 격리 로컬 환경의 테스트 계정 1개이며 운영 배포는 별도다. 본문의 미게시 표기는 해당 기록 작성 당시 이력이다.
-
+작업 기록은 무엇을 요청했고 어떤 결과를 얻었는지 다시 확인하기 위한 문서다. 페이지 맨 위에는 최종 결과를 요약하고, 아래에는 문제·진행 과정·실패 수정·검증 근거를 남긴다.
 
 > 상태: 작업 기록 절차 · 기준일: 2026-11-17 · 유지관리: 프로젝트 개발자
 
@@ -11,10 +10,10 @@
 
 ## 기록 시점과 단위
 
-1. 기능 구현·오류 수정·설계 결정·하네스 개선을 시작할 때 [양식](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-template)을 복사한다. 기존 Issue·작업 ID를 우선 사용하고, 없으면 `날짜-주제`를 기록 ID로 정한다. 기록 ID를 실제 Issue 번호로 표현하지 않는다.
+1. 기능 구현·오류 수정·설계 결정·하네스 개선을 시작할 때 [양식](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-template)을 복사하고 맨 위에 핵심 요약을 쓴다. 기존 Issue·작업 ID를 우선 사용하고, 없으면 `날짜-주제`를 기록 ID로 정한다. 기록 ID를 실제 Issue 번호로 표현하지 않는다.
 2. 목적·완료 기준, 공개 가능한 사용자 프롬프트, 시작 커밋과 기존 미커밋 변경 유무를 먼저 적는다. 작성 중에는 결과를 미확인으로 둔다.
 3. 후속 수정·실패·사용자 결정은 P1, P2 순서로 같은 페이지에 추가한다. 각 요청에 대응하는 실제 산출물과 검증 결과를 연결한다. 작업 범위가 독립적으로 바뀌면 새 기록을 만들고 서로 링크한다.
-4. 종료 시 실제 결과·미완료·미실행 이유·사람의 판단·AI 작업·포트폴리오 요약을 갱신한다. 성공하지 못한 시도와 품질 미달도 남긴다. 완료 보고에 기록 링크를 포함한다.
+4. 종료 시 상단을 최종 결과와 남은 작업으로 갱신하고, 실제 결과·미실행 이유·사람의 판단·AI 작업·포트폴리오 요약을 정리한다. 성공하지 못한 시도와 품질 미달은 단계별 상세 기록에 남긴다. 완료 보고에 기록 링크를 포함한다.
 5. 아래 목차에 추가하고, 기존 기록을 갱신했다면 상태도 맞춘다. 단순 질의나 사소한 문구 수정은 관련 기록에 합치거나 기록 대상에서 제외한다.
 
 현재 대화에서 확인할 수 없는 과거 프롬프트를 만들어 넣지 않는다. 과거 작업을 정리할 때는 출처를 붙인 요약으로 표시하며, 확인할 수 없는 항목은 `미확인`으로 남긴다. 기존 [실패·개선 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-changes)은 원인·회귀 검사의 상세 근거로 연결하고 중복 복사하지 않는다.
@@ -31,7 +30,7 @@
 
 `문제·제약 → 사용자가 정한 방향과 판단 → AI가 수행한 작업 → 검증된 결과와 근거 → 남은 한계·배운 점`으로 정리한다. AI가 작성한 코드를 본인이 직접 작성했다고 바꾸거나, 에이전트가 선택한 구현 방식을 사용자의 결정으로 기록하지 않는다. 사용자 검수 여부를 알 수 없으면 미확인으로 둔다.
 
-수치 성과에는 기준 입력·비교 대상·측정 방법을 붙인다. 전후 측정이 없으면 시간 단축률이나 품질 향상률을 만들지 않는다. 한 작업의 성공을 프롬프트나 하네스 전반의 개선으로 일반화하지 않는다. 비교 실험은 [작업 규칙](https://github.com/Juhye0k/short-form/blob/9f2762e81472e4a18ad744e1cd3654547b6419fd/AGENTS.md)의 동일 조건 원칙을 따른다.
+수치 성과에는 기준 입력·비교 대상·측정 방법을 붙인다. 전후 측정이 없으면 시간 단축률이나 품질 향상률을 만들지 않는다. 한 작업의 성공을 프롬프트나 하네스 전반의 개선으로 일반화하지 않는다. 비교 실험은 [작업 규칙](https://github.com/Juhye0k/short-form/blob/main/AGENTS.md)의 동일 조건 원칙을 따른다.
 
 ## Wiki 게시와 현재 한계
 
@@ -43,7 +42,15 @@
 
 | 기록 ID | 문제·작업 | 결과 상태 | Wiki 게시 |
 |---|---|---|---|
-| 2026-11-17-recommendation-manual-review | [추천 평가 웹 연결과 Groq 접근 거부 진단](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-recommendation-manual-review) | 웹 저장 검사·오류 분류 수정, 실제 추천은 접근 거부로 미완료 | 게시됨 |
+| DOCS-READ-001 | [위키 가독성과 읽는 순서 개선](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-wiki-readability) | 핵심 요약·과정·현재/과거 분리 작업 중 | 게시 준비 |
+| RELEASE-001 | [기능 통합 PR과 main CI 확인](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-release-integration) | PR #8 병합·main의 기본 375개/통합 107개 통과 | 게시 준비 |
+| RUNTIME-001 | [독립 개발 환경 반영](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-runtime-release) | 새 DB·API·워커 점검 완료, 기존 자료 보존 | 게시 준비 |
+| REAL-FLOW-001 | [실제 영상의 업로드·추천·편집 검증](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-real-video-flow) | 실제 입력·보존 결과·편집·출력 차단 확인, 사용자 원음 검토 중 | 게시 준비 |
+| INTEGRATE-001 | [미반영 작업의 main 통합](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-main-integration) | 로컬 검증 완료·main 반영 준비 | 별도 게시 안 함 |
+| FAIL-E2E-001 | [실패 경로 E2E 계획](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-failure-path-plan) | receipt·실패 E2E·격리 종료 3개 검증 완료 | 미게시 |
+| 2026-11-17-local-video-upload | [로컬 영상 입력과 비동기 검증](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-local-video-upload) | 로컬 구현·합성 입력 검증 완료 | 미게시 |
+| FLOW-001 | [입력부터 편집·출력·업로드까지 연결](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-complete-flow) | 로컬 연결·대역 E2E 통과, 실제 품질/계정은 후속 | 미게시 |
+| 2026-11-17-recommendation-manual-review | [추천 평가 웹 연결과 Groq 접근 거부 진단](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-recommendation-manual-review) | 실제 후보 2개·검토용 동기 자막 연결, 기본 369개·Chrome 검사 통과, 사람 검수 대기 | 게시됨 |
 | 2026-11-17-auth-data-plan | [Google 로그인과 사용자 데이터 관리 구현](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-auth-data-plan) | 로컬 구현·격리 환경의 실계정 로그인·로그아웃 확인 | 게시됨 |
 | 2026-11-17-verification-layout | [검증 화면 레이아웃과 전체화면 수정](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-verification-layout) | 로컬 수정·검증 완료 | 게시됨 |
 | 2026-11-17-subtitle-render-spike | [한국어 자막 포함 세로 영상 출력 확인](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-subtitle-render-spike) | 출력 1단계 완료·기본 334개/통합 64개 통과 | 게시됨 |
