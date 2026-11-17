@@ -1,10 +1,9 @@
 # Groq 무료 전사·추천 설정
 
-> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
-
-> 상태: 연동 구현 / 실제 계정 호출·한국어 품질 미검증 · 기준일: 2026-11-15
+> 음성 전사와 추천은 각각 켜고 끌 수 있으며, 저장된 전사를 추천에 재사용합니다. Groq 설정·무료 계정 확인·호출 제한과 실패 시 유료 제공자로 전환하지 않는 동작을 설명합니다.
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [개발 목차](https://github.com/Juhye0k/short-form/wiki/05-development)
+
 
 ## 선택과 범위
 
@@ -41,9 +40,13 @@ API는 `POST /analyses`에 `mode: "transcription"`을 명시한다. 웹 기본�
 {"url":"https://example.com/authorized-sample.mp4","mode":"transcription"}
 ```
 
-완료 후 `GET /analyses/{id}/transcript`에서 `id/start_ms/end_ms/text` 구간 목록을 읽는다. 전사만 성공하면 `TRANSCRIBED`, 무음은 `NO_SPEECH`다. 진행 중·실패 작업은 409이며 GET은 작업·전사 선점을 생성하지 않는다. 인증 없는 로컬 개발 API이므로 외부 공개하지 않는다.
+완료 후 `GET /analyses/{id}/transcript`에서 `id/start_ms/end_ms/text` 구간 목록을 읽는다. 전사만 성공하면 `TRANSCRIBED`, 무음은 `NO_SPEECH`다. 진행 중·실패 작업은 409이며 GET은 작업·전사 선점을 생성하지 않는다. 인증을 끈 개발 모드는 외부 공개하지 않는다. 계정별 접근 설정은 [인증 안내](https://github.com/Juhye0k/short-form/wiki/05-development-user-auth-data)를 따른다.
 
 추천 실험 시 `RECOMMENDATION_PROVIDER=groq`로 변경하고 API·분석 워커를 재생성한다. 준비된 `asset_id`와 `mode: "recommendation"`을 제출하면 동일 전사 버전을 재사용한다. 새 URL 접수는 별도 자산이므로 재사용을 보장하지 않는다. 실제 품질 기록은 [평가 기준선](https://github.com/Juhye0k/short-form/wiki/05-development-recommendation-quality-baseline)을 따른다.
+
+추천 프로필 `groq-records-low-2048-v1`은 같은 120B 모델을 유지하며 전사 ID·시간·문장을 텍스트 레코드로 전달한다. Groq가 공식 지원하는 OpenAI 호환 SDK를 Groq 주소에만 연결하고 재시도를 0회로 고정한다. 유료 OpenAI 호출이 아니다. 낮은 추론 강도·출력 상한 2,048토큰·제안 최대 5개를 사용하며 원문·응답 스키마·범위·근거 검증은 유지한다. 프로필을 작업 설정과 호출 메타데이터에 기록하고 명시적인 프로필 드리프트를 거부한다.
+
+2026-11-17 승인된 전체 전사 1건으로 해당 프로필의 실제 후보 생성·채점 성공을 확인했다. 단, 동일 조건 A/B에서 기존 JSON 입력도 200이었으므로 JSON 중첩만이 403의 원인이라고 단정하지 않는다. 합성 입력의 413과 후속 비교의 429도 관측했다. 403의 Groq 내부 접근 제어 규칙은 미확정이며, 특정 샘플의 성공을 계정·네트워크 제한이 항상 해제됐다는 보장으로 해석하지 않는다. [상세 실험 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-recommendation-manual-review).
 
 ## 구현과 하네스
 
@@ -69,3 +72,10 @@ API는 `POST /analyses`에 `mode: "transcription"`을 명시한다. 웹 기본�
 공식 문서 확인일 2026-11-15: [전사·25MB 제한](https://console.groq.com/docs/speech-to-text), [구조화 출력 모델](https://console.groq.com/docs/structured-outputs), [무료/유료 전환](https://console.groq.com/docs/billing-faqs), [한도](https://console.groq.com/docs/rate-limits), [데이터 정책](https://console.groq.com/docs/your-data).
 
 새 Groq 전사는 word+segment 요청의 v2 캐시를 사용한다. v1은 보존하며 과거 성공한 분석에서 조회한다. 원본 영상 시간 기준 SRT의 [분할·구버전 계약](https://github.com/Juhye0k/short-form/wiki/05-development-subtitle-segmentation)을 확인한다.
+
+<details>
+<summary>작성 시점과 상태 이력</summary>
+
+> 상태: 연동 구현 / 실제 계정 호출·한국어 품질 미검증 · 기준일: 2026-11-15
+
+</details>

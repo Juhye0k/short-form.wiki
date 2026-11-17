@@ -1,10 +1,9 @@
 # 한국어 자막 포함 세로 영상 샘플 — 출력 1단계
 
-> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
-
-> 상태: 로컬 기술 검증 / 편집 UI·업무 출력 연결 전 · 기준일: 2026-11-17
+> 편집 기능을 연결하기 전에 한국어 자막이 포함된 세로 영상을 작은 합성 샘플로 확인했습니다. CLI 실행과 클립 기준 시간 변환, 폰트·출력 검사의 계약을 설명합니다.
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [개발 목차](https://github.com/Juhye0k/short-form/wiki/05-development)
+
 
 ## 목적과 범위
 
@@ -70,3 +69,10 @@ uv run python scripts/verify.py
 이후 단계는 편집 저장·불변 출력 버전 → 구간별 편집 UI → 비동기 렌더링·중복 처리 → 다운로드·SNS의 해당 출력 버전 연결이다. 이 샘플 CLI의 성공을 위 기능의 구현 완료로 해석하지 않는다. 임의 회전·비정사각형 픽셀·HDR·모든 입력 코덱은 검증 범위 밖이다.
 
 참고: [FFmpeg ass 필터 공식 문서](https://ffmpeg.org/ffmpeg-filters.html#ass), [개발 하네스 검사](https://github.com/Juhye0k/short-form/wiki/05-development-harness-verification).
+
+<details>
+<summary>작성 시점과 상태 이력</summary>
+
+> 상태: 로컬 기술 검증 / 편집 UI·업무 출력 연결 전 · 기준일: 2026-11-17
+
+</details>

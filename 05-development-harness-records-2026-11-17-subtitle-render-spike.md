@@ -1,10 +1,9 @@
 # 한국어 자막 포함 세로 영상 출력 확인 — 2026-11-17-subtitle-render-spike
 
-> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
-
-> 상태: 출력 1단계 기술 검증 완료 / 후속 편집 기능은 미구현 · 기준일: 2026-11-17
+> 한국어 자막을 포함한 세로 영상 출력이 가능한지 작은 합성 샘플로 검증했습니다. 초기 혼합 작업과 분리된 PR의 검사 근거, 구현 기여와 남은 품질 검증을 기록합니다.
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [작업 기록 목차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records)
+
 
 ## 문제와 완료 기준
 
@@ -31,7 +30,7 @@
 - 입력 표기: 현재 대화의 요약. 개인 자료·경로는 포함하지 않았다.
 - 사용자 요청: 자막 편집과 최종 출력 계획을 수립하고, FFmpeg와 각 단계의 역할을 설명한 뒤 진행하도록 요청했다.
 - 실행 단위: 설명에서 제안한 첫 단계인 합성 샘플의 한국어 자막 포함 세로 MP4 출력 확인.
-- 실제 결과: [샘플 실행 CLI](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/cli/render_sample.py), [서비스](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/services/portrait_sample.py), [합성 adapter](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/adapters/portrait.py), [시간·자막 규칙](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/domain/portrait.py)과 [실행 안내](https://github.com/Juhye0k/short-form/wiki/05-development-portrait-subtitle-sample)를 추가했다.
+- 실제 결과: [샘플 실행 CLI](https://github.com/Juhye0k/short-form/blob/main/app/cli/render_sample.py), [서비스](https://github.com/Juhye0k/short-form/blob/main/app/services/portrait_sample.py), [합성 adapter](https://github.com/Juhye0k/short-form/blob/main/app/adapters/portrait.py), [시간·자막 규칙](https://github.com/Juhye0k/short-form/blob/main/app/domain/portrait.py)과 [실행 안내](https://github.com/Juhye0k/short-form/wiki/05-development-portrait-subtitle-sample)를 추가했다.
 - 산출물: Git 제외 경로에 12초 합성 원본·원본 2~12초의 10.0초 720×1280 MP4·클립 기준 SRT·두 줄 자막 PNG·도구/폰트/파일 해시 보고서를 생성했다. Windows와 Linux production 이미지에서 모두 성공했다. 실제 발화 대신 시험음을 사용한다.
 - 초기 실패: 단위·영상 검사에 같은 파일명을 사용해 pytest 수집 충돌이 발생했다. 영상 검사 파일명을 `test_portrait_render.py`로 구분했다. uv 캐시와 공용 pytest 임시 폴더의 권한 제한은 권한 있는 실행 및 작업별 새 임시 경로로 분리했다. 제품 assertion을 약화하지 않았다.
 - 공통 실행 변경: 자막·폰트의 고정 상대 경로를 사용하려고 하위 프로세스 실행기에 선택적 `cwd`를 추가했다. 부모 프로세스의 작업 디렉터리는 바꾸지 않는다.
@@ -59,7 +58,15 @@
 | 눈으로 확인 | Windows·Linux 샘플 PNG | 한글 모양·두 줄·검은 여백과 화면 안 표시 확인 |
 | 문서·변경 검토 | 관련 문서 8개의 상대 링크와 `git diff --check` | 상대 링크 177개·공백 검사 통과 |
 
-앱 내용 해시는 기본 검사 기록 기준 `fca45093b5de72baccea51a6a8c1d61529587ae3fd256ecd6fab146d45194401`이다. 초기 검증 이미지와 해시 대조 당시 작업 폴더의 차이는 다른 작업에서 갱신한 통합 검사 파일 하나였으며 앱 파일은 같았다. 이후 최종 이미지에 소스를 다시 고정하고 갱신된 검사를 실행했다. 대조 시점의 호스트·이미지의 `app/`, `tests/`, `scripts/`, `migrations/` 및 `pyproject.toml`, `uv.lock` **128개 파일**의 상대 경로·내용 해시가 `14058253a3c4dc3580036f402f17e4f17947229b1339711bbe14ff9ceff695b7`로 일치했다. 다른 작업의 CSS·평가 도구 등 이후 변경까지 검증한 것으로 확대하지 않는다.
+앱 내용 해시는 기본 검사 기록 기준 `fca45093b5de72baccea51a6a8c1d61529587ae3fd256ecd6fab146d45194401`이다.
+
+초기 검증 이미지와 해시 대조 당시 작업 폴더의 차이는 다른 작업에서 갱신한 통합 검사 파일 하나였으며 앱 파일은 같았다.
+
+이후 최종 이미지에 소스를 다시 고정하고 갱신된 검사를 실행했다.
+
+대조 시점의 호스트·이미지의 `app/`, `tests/`, `scripts/`, `migrations/` 및 `pyproject.toml`, `uv.lock` **128개 파일**의 상대 경로·내용 해시가 `14058253a3c4dc3580036f402f17e4f17947229b1339711bbe14ff9ceff695b7`로 일치했다.
+
+다른 작업의 CSS·평가 도구 등 이후 변경까지 검증한 것으로 확대하지 않는다.
 
 전용 통합 컨테이너·네트워크·테스트 볼륨을 정리했다. 기존 개발 스택은 변경하지 않았다. 기존 Starlette/httpx 사용 중단 예정 경고 1개가 남는다. 로컬 CI 동등 검사와 원격 GitHub CI를 구분하며, 푸시하지 않아 원격 CI는 미실행이다.
 
@@ -87,3 +94,10 @@
 
 - 코드·기록의 게시 상태: 이 파일을 포함한 Git 이력과 자막 출력 PR에서 확인한다.
 - GitHub Wiki: 미게시.
+
+<details>
+<summary>작성 시점과 상태 이력</summary>
+
+> 상태: 출력 1단계 기술 검증 완료 / 후속 편집 기능은 미구현 · 기준일: 2026-11-17
+
+</details>

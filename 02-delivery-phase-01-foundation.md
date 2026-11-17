@@ -1,8 +1,11 @@
 # 1단계 — 프로젝트 구조와 최소 하네스
 
-> 상태: 초기 설정 구현 완료 · 기준일: 2026-11-15 · 유지관리: 프로젝트 개발자
+> 기능을 만들기 전에 실행 환경과 검사 방법부터 맞췄습니다. 초기 API·DB·워커 연결을 어떤 근거로 확인했는지 설명하는 개발 기반 단계의 기록입니다.
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [카테고리 목차](https://github.com/Juhye0k/short-form/wiki/02-delivery)
+
+이 문서는 해당 단계를 설계하던 시점의 목표와 검증 기록입니다. 현재 구현 여부는 [최신 현황](https://github.com/Juhye0k/short-form/wiki/07-governance-status)에서 확인하고, 아래 완료 기준은 당시 계획으로 읽어 주세요.
+
 
 ## 목적
 
@@ -20,12 +23,12 @@ AI와 사람이 같은 환경·검사 명령을 사용하고 외부 구성 요�
 
 | 산출물 | 파일 |
 |---|---|
-| 작업 규칙 | [AGENTS.md](https://github.com/Juhye0k/short-form/blob/413b412/AGENTS.md) |
-| 의존성 고정 | [pyproject.toml](https://github.com/Juhye0k/short-form/blob/413b412/pyproject.toml), [uv.lock](https://github.com/Juhye0k/short-form/blob/413b412/uv.lock) |
-| 로컬 실행 | [compose.yaml](https://github.com/Juhye0k/short-form/blob/413b412/compose.yaml), [Dockerfile](https://github.com/Juhye0k/short-form/blob/413b412/Dockerfile) |
-| 검사 진입점 | [verify.py](https://github.com/Juhye0k/short-form/blob/413b412/scripts/verify.py) |
-| CI | [ci.yml](https://github.com/Juhye0k/short-form/blob/413b412/.github/workflows/ci.yml) |
-| 구조 그림 | [아키텍처 SVG](https://raw.githubusercontent.com/wiki/Juhye0k/short-form/images/architecture.svg) |
+| 작업 규칙 | [AGENTS.md](https://github.com/Juhye0k/short-form/blob/main/AGENTS.md) |
+| 의존성 고정 | [pyproject.toml](https://github.com/Juhye0k/short-form/blob/main/pyproject.toml), [uv.lock](https://github.com/Juhye0k/short-form/blob/main/uv.lock) |
+| 로컬 실행 | [compose.yaml](https://github.com/Juhye0k/short-form/blob/main/compose.yaml), [Dockerfile](https://github.com/Juhye0k/short-form/blob/main/Dockerfile) |
+| 검사 진입점 | [verify.py](https://github.com/Juhye0k/short-form/blob/main/scripts/verify.py) |
+| CI | [ci.yml](https://github.com/Juhye0k/short-form/blob/main/.github/workflows/ci.yml) |
+| 구조 그림 | [아키텍처 SVG](https://github.com/Juhye0k/short-form/blob/main/docs/architecture.svg) |
 
 ## 검증 결과
 
@@ -36,3 +39,10 @@ AI와 사람이 같은 환경·검사 명령을 사용하고 외부 구성 요�
 API 준비 상태는 워커 생존을 보장하지 않는다. 업무 테이블, 영상 기능, 객체 저장소, 인증, 작업 복구, 자동 배포는 없다. CI 성공은 영상 품질이나 운영 준비 완료를 의미하지 않는다.
 
 다음: [2단계 영상·작업 처리](https://github.com/Juhye0k/short-form/wiki/02-delivery-phase-02-video-jobs).
+
+<details>
+<summary>작성 시점과 상태 이력</summary>
+
+> 상태: 초기 설정 구현 완료 · 기준일: 2026-11-15 · 유지관리: 프로젝트 개발자
+
+</details>

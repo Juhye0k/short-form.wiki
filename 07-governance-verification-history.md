@@ -1,5 +1,6 @@
 # 과거 구현·검증 이력
 
+> 최신 상태 화면에서 분리한 과거 검사·게시 이력을 보존합니다. 당시의 통과·실패를 확인하는 기록이며 현재 기능의 품질 판정으로 읽지 않습니다.
 
 이 문서는 이전 현황 페이지를 보존한 **작업 당시의 기록**이다. 현재 가능한 기능과 다음 작업은 [현재 현황](https://github.com/Juhye0k/short-form/wiki/07-governance-status)을 먼저 읽는다. 아래의 ‘미구현’, ‘미게시’, 검사 개수는 해당 시점의 상태이며 최신 상태를 뜻하지 않는다.
 
@@ -13,9 +14,7 @@
 
 ### 당시 문서: 구현 현황과 검증 기록
 
-> 게시 이력: 이전 원본 `0167efd`의 PR #5와 세로 출력 샘플 PR #6은 main에 병합됐다. 이번 통합 변경은 `feat/integrate-transcript-quality` 브랜치 게시 대상이며 운영 배포·실제 Google 로그인 검증과 구분한다.
 
-> 상태: 2026-11-16 기준 스냅샷 · 기준일: 2026-11-16 · 유지관리: 프로젝트 개발자
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [카테고리 목차](https://github.com/Juhye0k/short-form/wiki/07-governance)
 
@@ -67,7 +66,7 @@ VIDEO-002의 CLI·비동기 API는 [PR #1](https://github.com/Juhye0k/short-form
 | 항목 | 상태 | 근거 |
 |---|---|---|
 | FastAPI 생존·준비 점검 | 구현 | [main.py](https://github.com/Juhye0k/short-form/blob/main/app/main.py) |
-| DB 연결·migration 환경 | 구현 | [db.py](https://github.com/Juhye0k/short-form/blob/main/app/db.py), [migrations](https://github.com/Juhye0k/short-form/tree/main/migrations) |
+| DB 연결·migration 환경 | 구현 | [db.py](https://github.com/Juhye0k/short-form/blob/main/app/db.py), [migrations](https://github.com/Juhye0k/short-form/blob/main/migrations) |
 | Redis·Celery 진단 | 구현 | [worker.py](https://github.com/Juhye0k/short-form/blob/main/app/worker.py) |
 | Compose·CI·검사 | 구현 | [compose.yaml](https://github.com/Juhye0k/short-form/blob/main/compose.yaml), [CI](https://github.com/Juhye0k/short-form/blob/main/.github/workflows/ci.yml) |
 | 업무 테이블·API | 로컬 구현 | video_jobs, 접수·조회·다운로드 API |
@@ -154,3 +153,12 @@ CI 액션 런타임 경고를 정리하고 runner를 Ubuntu 24.04로 고정했�
 ## 다음 작업
 
 승인된 한국어 샘플·제공자·예산으로 실제 전사 정확도와 상위 후보 유용성을 평가할 수 있다. SNS 실제 검증은 별도 계정·출력·제목·공개 범위를 승인한 뒤 진행한다. 자막 편집·다른 SNS·시각 신호·자동 복구는 별도 요구사항으로 정한다.
+
+<details>
+<summary>작성 시점과 상태 이력</summary>
+
+> 게시 이력: 이전 원본 `0167efd`의 PR #5와 세로 출력 샘플 PR #6은 main에 병합됐다. 이번 통합 변경은 `feat/integrate-transcript-quality` 브랜치 게시 대상이며 운영 배포·실제 Google 로그인 검증과 구분한다.
+
+> 상태: 2026-11-16 기준 스냅샷 · 기준일: 2026-11-16 · 유지관리: 프로젝트 개발자
+
+</details>

@@ -1,10 +1,9 @@
 # 프롬프트·결과 기록을 하네스 완료 절차에 연결
 
-> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
-
-> 상태: 로컬 문서 반영 완료 / 전체 기본 검사 중단 · 기준일: 2026-11-17 · 기록 ID: 2026-11-17-prompt-result-records
+> 프롬프트와 결과를 나중에 포트폴리오 근거로 활용하도록 기록 규칙을 개발 절차에 연결했습니다. 공개 가능한 입력과 검증 증거, 자동 수집으로 구현하지 않은 범위를 설명합니다.
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [작업 기록 목차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records)
+
 
 ## 문제와 완료 기준
 
@@ -26,7 +25,7 @@
 
 > 내가 입력하는 프롬프트와 얻은 결과를 wiki에 정리해서 추후에 포트폴리오에 써먹을 수 있게 정리하고 싶어. 해당 내용을 하네스에 반영해줘
 
-요청 의도는 작업 지시와 실제 결과를 재사용 가능한 개발 근거로 남기는 것이다. 에이전트는 [기록 절차·목차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records)와 [양식](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-template)을 추가하고, [AGENTS.md](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/AGENTS.md)·[작업 절차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-workflow)·[완료 기준](https://github.com/Juhye0k/short-form/wiki/05-development-harness-review)·[PR 양식](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/.github/pull_request_template.md)에 연결했다. 개발·하네스·Wiki 목차와 [문서 작성 규칙](https://github.com/Juhye0k/short-form/wiki/07-governance-document-guide)에도 진입점을 추가했다.
+요청 의도는 작업 지시와 실제 결과를 재사용 가능한 개발 근거로 남기는 것이다. 에이전트는 [기록 절차·목차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records)와 [양식](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-template)을 추가하고, [AGENTS.md](https://github.com/Juhye0k/short-form/blob/main/AGENTS.md)·[작업 절차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-workflow)·[완료 기준](https://github.com/Juhye0k/short-form/wiki/05-development-harness-review)·[PR 양식](https://github.com/Juhye0k/short-form/blob/main/.github/pull_request_template.md)에 연결했다. 개발·하네스·Wiki 목차와 [문서 작성 규칙](https://github.com/Juhye0k/short-form/wiki/07-governance-document-guide)에도 진입점을 추가했다.
 
 에이전트가 작업 중 기록을 작성·갱신하는 방식이며 대화 자동 수집이나 자동 게시 기능을 추가한 것은 아니다. 기존 과거 작업의 프롬프트를 추정해 채우지 않았다.
 
@@ -43,7 +42,7 @@
 | 문서 링크 | 수정·추가한 11개 문서의 상대 링크 127개를 PowerShell로 추출해 대상 존재 여부 확인. 모두 존재 |
 | 변경 검토 | `git diff --check` 통과. 하네스 지침·절차·양식 diff와 새 기록의 내용 검토 |
 | 공통 기본 검사 | `uv run python scripts/verify.py` 실행. 최초 uv 캐시 권한 오류 후 승인된 환경에서 재실행. Ruff 코드 검사 통과, 서식 검사에서 중단 |
-| 서식 실패 | 다른 작업에서 변경 중인 [evaluate_recommendations.py](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/scripts/evaluate_recommendations.py)의 `reasons` 타입 선언과 비교 입력 읽기 구문이 Ruff 서식과 불일치. 이번 문서 작업에서 수정하지 않음 |
+| 서식 실패 | 다른 작업에서 변경 중인 [evaluate_recommendations.py](https://github.com/Juhye0k/short-form/blob/main/scripts/evaluate_recommendations.py)의 `reasons` 타입 선언과 비교 입력 읽기 구문이 Ruff 서식과 불일치. 이번 문서 작업에서 수정하지 않음 |
 | 미실행 검사 | 공통 검사가 첫 실패에서 종료해 pytest·Alembic 오프라인 SQL은 실행되지 않음. 이번 변경은 문서뿐이므로 실제 인프라 통합 검사·영상 품질 평가·외부 AI·SNS 검사는 실행하지 않음 |
 
 기록 양식과 작업 절차의 연결은 확인했다. 전체 기본 검사 통과나 기존 제품 변경의 품질 검증 완료를 뜻하지 않는다. 자동 수집·자동 게시·시간 절감·품질 개선 효과는 검증 대상이 아니며 구현·측정하지 않았다. 별도 회귀 테스트를 추가할 업무 동작 변경은 없다.
@@ -58,3 +57,10 @@ AI와 협업한 개발 과정을 포트폴리오 근거로 남기기 위해 사�
 
 - 로컬: 게시 원본 작성 완료. 기본 검사 중단 사유를 위에 기록함.
 - GitHub Wiki: 미게시. 이번 작업은 하네스 문서 반영이며 원격 게시를 수행하지 않았다.
+
+<details>
+<summary>작성 시점과 상태 이력</summary>
+
+> 상태: 로컬 문서 반영 완료 / 전체 기본 검사 중단 · 기준일: 2026-11-17 · 기록 ID: 2026-11-17-prompt-result-records
+
+</details>

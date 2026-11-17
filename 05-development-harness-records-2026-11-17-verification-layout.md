@@ -1,10 +1,9 @@
 # 검증 화면 레이아웃과 전체화면 수정 — 2026-11-17-verification-layout
 
-> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
-
-> 상태: 로컬 수정·검증 완료 · 기준일: 2026-11-17
+> 검증 화면이 넓은 화면에서 겹치고 전체화면 전환이 불편한 문제를 수정했습니다. 여러 화면 폭과 전체화면 복귀를 확인한 회귀 검사, 실제 검수와의 차이를 설명합니다.
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [작업 기록 목차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records)
+
 
 ## 문제와 완료 기준
 
@@ -24,7 +23,7 @@
 
 사용자는 실제 검증 화면의 사용성을 문제로 제기했다. 공통 CSS의 `.card`가 모두 같은 그리드 열·행을 지정해 데스크톱에서 세 카드가 겹쳤고, `main`의 최대 너비가 1050px로 제한돼 있었다. 기존 검사는 390px에서 가로 넘침만 확인해 데스크톱 겹침을 잡지 못했다.
 
-AI는 [검증 전용 CSS](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/static/verification.css)에서 공통 배치를 덮어쓰고, [화면](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/static/verification.html)을 상태·미리보기·검수 목록·이전 자료로 배치했다. 화면 전체 너비를 사용하고, 긴 목록은 내부 스크롤로 표시한다. [스크립트](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/static/verification.js)는 사용자 클릭으로 전체화면에 진입·복귀하고 버튼 상태를 동기화한다. 공통 CSS와 자막 생성·다운로드 승인 규칙은 변경하지 않았다.
+AI는 [검증 전용 CSS](https://github.com/Juhye0k/short-form/blob/main/app/static/verification.css)에서 공통 배치를 덮어쓰고, [화면](https://github.com/Juhye0k/short-form/blob/main/app/static/verification.html)을 상태·미리보기·검수 목록·이전 자료로 배치했다. 화면 전체 너비를 사용하고, 긴 목록은 내부 스크롤로 표시한다. [스크립트](https://github.com/Juhye0k/short-form/blob/main/app/static/verification.js)는 사용자 클릭으로 전체화면에 진입·복귀하고 버튼 상태를 동기화한다. 공통 CSS와 자막 생성·다운로드 승인 규칙은 변경하지 않았다.
 
 수정본을 로컬 API에 반영했다. 검증한 소스 스냅샷을 읽기 전용으로 연결했고 개발 워커·영상 원본은 유지했다. 새로운 의존성이나 서비스를 추가하지 않았다.
 
@@ -38,7 +37,7 @@ AI는 [검증 전용 CSS](https://github.com/Juhye0k/short-form/blob/94f2474a5b9
 |---|---|
 | `uv run python scripts/verify.py` | Ruff·서식·기본 검사 334개·오프라인 마이그레이션 SQL 통과, 종료 코드 0 |
 | 격리 Compose 전체 integration | 소스·의존성 지문 확인 후 64개 통과, 종료 코드 0. 실제 PostgreSQL·Redis·Celery·FFmpeg·Chromium 사용, 모델·SNS는 대역 |
-| [브라우저 회귀 검사](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/tests/integration/test_shorts_verification.py) | 390·768·1440·1920px에서 가로 넘침·카드 겹침 없음, 카드 너비가 뷰포트의 85% 이상. 전체화면 진입·복귀와 조회·다운로드 차단 유지 |
+| [브라우저 회귀 검사](https://github.com/Juhye0k/short-form/blob/main/tests/integration/test_shorts_verification.py) | 390·768·1440·1920px에서 가로 넘침·카드 겹침 없음, 카드 너비가 뷰포트의 85% 이상. 전체화면 진입·복귀와 조회·다운로드 차단 유지 |
 | 반영 후 실제 저장 분석 조회 | 같은 네 화면 크기, 전체화면, 원음 시점에 맞는 자막 표시, 비교 영상 재생, 새로고침 확인. 자바스크립트 오류 0건, GET 외 요청 0건 |
 
 초기 검사에서 새 테스트의 `zip` 인자와 서식 오류를 발견해 수정한 후 전체 검사를 완료했다. 기본 검사에는 Starlette/httpx 사용 중단 예정 경고와 Windows pytest 캐시 권한 경고가 있었다. 실패한 테스트는 없다. 통합 검사에는 같은 Starlette 경고 1건이 있었다.
@@ -54,3 +53,10 @@ AI는 [검증 전용 CSS](https://github.com/Juhye0k/short-form/blob/94f2474a5b9
 ## 게시 상태
 
 로컬 기록 작성 완료. GitHub Wiki 미게시. 커밋·푸시·Wiki 게시를 수행하지 않았다.
+
+<details>
+<summary>작성 시점과 상태 이력</summary>
+
+> 상태: 로컬 수정·검증 완료 · 기준일: 2026-11-17
+
+</details>

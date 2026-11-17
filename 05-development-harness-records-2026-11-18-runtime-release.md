@@ -1,8 +1,9 @@
 # 최신 코드를 실행하는 독립 개발 환경 — RUNTIME-001
 
+> 코드가 main에 있어도 실행 중인 환경에 적용됐다는 뜻은 아닙니다. 개발 실행 환경 반영과 상태 확인, 실제 품질·운영 배포와의 차이를 기록합니다.
+
 **기존 데이터는 보존하고, 최신 앱을 별도 개발 환경에서 실행해 실제 영상 검증을 준비한다.** API·DB·워커가 같은 코드를 사용하고 필요한 DB 구조까지 갖췄는지 확인하는 작업이다.
 
-> 상태: 독립 개발 환경 반영·점검 완료 · 기준일: 2026-11-18
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [작업 기록 목차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records)
 
@@ -81,6 +82,13 @@ curl.exe http://localhost:8003/health/ready
 
 로컬 기록 완료. 커밋과 Wiki 게시는 전체 통합 작업에 연결하며, 게시 전까지 원격 반영 완료로 표현하지 않는다.
 
-## Wiki ?? ??
+## Wiki 게시 확인
 
-2026-11-18 ?? ?? ???? ? ??? [?? ?? ??](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records)? ?? ????. ?? ????? ??? ??? ??? ??? ????.
+2026-11-18 문서 정리 작업에서 이 기록을 [작업 기록 목차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records)와 함께 게시했다. 위의 구현·검증 범위와 미완료 조건은 그대로 유지한다.
+
+<details>
+<summary>작성 시점과 상태 이력</summary>
+
+> 상태: 독립 개발 환경 반영·점검 완료 · 기준일: 2026-11-18
+
+</details>

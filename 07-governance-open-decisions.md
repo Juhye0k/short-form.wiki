@@ -1,10 +1,9 @@
 # 미결정 사항과 결정 시점
 
-> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
-
-> 상태: 설계 백로그 · 기준일: 2026-11-15 · 유지관리: 프로젝트 개발자
+> 미정인 사항을 구현 완료처럼 취급하지 않도록 결정이 필요한 질문을 모았습니다. 판단 기준과 결정 시점을 확인하고 확정한 내용은 근거 문서로 연결합니다.
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [카테고리 목차](https://github.com/Juhye0k/short-form/wiki/07-governance)
+
 
 ## 관리 방식
 
@@ -26,3 +25,10 @@
 ## 결정 기록 형식
 
 결정일, 관련 ID, 선택, 대안, 판단 근거, 영향 문서, 검증 방법을 남긴다. 아키텍처 경계를 바꾸면 [ADR](https://github.com/Juhye0k/short-form/wiki/04-decisions)을 추가한다. 채택 전 제안은 '검토 중'으로 표시하고 기존 결정을 조용히 덮어쓰지 않는다.
+
+<details>
+<summary>작성 시점과 상태 이력</summary>
+
+> 상태: 설계 백로그 · 기준일: 2026-11-15 · 유지관리: 프로젝트 개발자
+
+</details>

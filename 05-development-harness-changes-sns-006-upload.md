@@ -1,10 +1,9 @@
 # SNS-006 — 확인된 출력만 한 번 업로드하기
 
-> 게시 기준: [PR #5](https://github.com/Juhye0k/short-form/pull/5) 검토 중(main 미병합) · [게시 원본 커밋 0167efd](https://github.com/Juhye0k/short-form/commit/0167efd63d57196b34a80f16ab64aa8ce9773ef8). 본문의 로컬 작업 기록 이후 원격 푸시·Wiki 동기화를 진행했습니다.
-
-> 상태: 로컬 구현·기본/실제 인프라 통과·실제 비공개 Shorts 분류 확인 · 기준일: 2026-11-16 · 유지관리: 프로젝트 개발자
+> 외부 전송은 중복 실행과 성공 여부 불확실성을 함께 다뤄야 합니다. 확인한 출력만 보내도록 만든 계약, 발견한 결함과 회귀 검사, 검증 당시의 제한을 기록합니다.
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [개선 기록 목차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-changes)
+
 
 ## 작업 범위와 기준
 
@@ -16,14 +15,14 @@
 
 | ID | 조건·영향 | 구현 | 회귀 검사 |
 |---|---|---|---|
-| SNS-006-R01 | OAuth state 재사용·다른 브라우저 연결 방지 | [SNS API](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/app/api/sns.py), [저장소](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/app/adapters/sns_repository.py) | `test_state_is_owner_bound_expiring_and_single_use`, `test_http_approval_duplicate_and_oauth_security` |
-| SNS-006-R02 | 확인한 계정·출력·제목·공개 범위·아동용 여부 고정 | [서비스](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/app/services/sns.py) | `test_approval_is_bound_to_exact_fields`, `test_stale_approval_is_rejected`, `test_stale_or_unapproved_upload_never_calls_provider` |
-| SNS-006-R03 | 비공개 기본값·토큰 유출 방지 | [YouTube HTTP](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/app/adapters/youtube_upload.py), [로그 필터](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/app/adapters/sns_logging.py) | `test_http_adapter_sets_private_and_never_redirects_or_retries`, `test_session_capability_cannot_redirect_credentials`, `test_oauth_and_capability_logs_are_redacted` |
-| SNS-006-R04 | 중복 확인·메시지 재전달·발행 경쟁에서 한 번만 전송 | [저장소](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/app/adapters/sns_repository.py) | `test_concurrent_confirmation_reuses_one_upload`, `test_sns_claim_waits_for_confirmation_dispatch_commit`, `test_redelivery_does_not_publish_again` |
-| SNS-006-R05 | 불명확한 실패를 재전송하지 않고 상태만 확인 | [서비스](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/app/services/sns.py) | `test_ambiguous_result_only_probes_existing_session`, `test_probe_dispatch_claim_is_single_use_and_cannot_resend`, `test_duplicate_new_title_is_not_a_new_upload_and_interruption_is_unknown` |
-| SNS-006-R06 | 브라우저의 동의·중복 클릭·새로고침·조회 오류 | [화면](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/app/static/sns.js) | `test_browser_explicit_confirmation_reload_and_query_error` |
+| SNS-006-R01 | OAuth state 재사용·다른 브라우저 연결 방지 | [SNS API](https://github.com/Juhye0k/short-form/blob/main/app/api/sns.py), [저장소](https://github.com/Juhye0k/short-form/blob/main/app/adapters/sns_repository.py) | `test_state_is_owner_bound_expiring_and_single_use`, `test_http_approval_duplicate_and_oauth_security` |
+| SNS-006-R02 | 확인한 계정·출력·제목·공개 범위·아동용 여부 고정 | [서비스](https://github.com/Juhye0k/short-form/blob/main/app/services/sns.py) | `test_approval_is_bound_to_exact_fields`, `test_stale_approval_is_rejected`, `test_stale_or_unapproved_upload_never_calls_provider` |
+| SNS-006-R03 | 비공개 기본값·토큰 유출 방지 | [YouTube HTTP](https://github.com/Juhye0k/short-form/blob/main/app/adapters/youtube_upload.py), [로그 필터](https://github.com/Juhye0k/short-form/blob/main/app/adapters/sns_logging.py) | `test_http_adapter_sets_private_and_never_redirects_or_retries`, `test_session_capability_cannot_redirect_credentials`, `test_oauth_and_capability_logs_are_redacted` |
+| SNS-006-R04 | 중복 확인·메시지 재전달·발행 경쟁에서 한 번만 전송 | [저장소](https://github.com/Juhye0k/short-form/blob/main/app/adapters/sns_repository.py) | `test_concurrent_confirmation_reuses_one_upload`, `test_sns_claim_waits_for_confirmation_dispatch_commit`, `test_redelivery_does_not_publish_again` |
+| SNS-006-R05 | 불명확한 실패를 재전송하지 않고 상태만 확인 | [서비스](https://github.com/Juhye0k/short-form/blob/main/app/services/sns.py) | `test_ambiguous_result_only_probes_existing_session`, `test_probe_dispatch_claim_is_single_use_and_cannot_resend`, `test_duplicate_new_title_is_not_a_new_upload_and_interruption_is_unknown` |
+| SNS-006-R06 | 브라우저의 동의·중복 클릭·새로고침·조회 오류 | [화면](https://github.com/Juhye0k/short-form/blob/main/app/static/sns.js) | `test_browser_explicit_confirmation_reload_and_query_error` |
 
-검사는 [기본 대역](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/tests/unit/test_sns.py), [실제 DB](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/tests/integration/test_sns_database.py), [실제 HTTP·워커·브라우저](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/tests/integration/test_sns_flow.py)에 둔다. 테스트 수는 실제 플랫폼 품질 점수가 아니다.
+검사는 [기본 대역](https://github.com/Juhye0k/short-form/blob/main/tests/unit/test_sns.py), [실제 DB](https://github.com/Juhye0k/short-form/blob/main/tests/integration/test_sns_database.py), [실제 HTTP·워커·브라우저](https://github.com/Juhye0k/short-form/blob/main/tests/integration/test_sns_flow.py)에 둔다. 테스트 수는 실제 플랫폼 품질 점수가 아니다.
 
 ## 발견과 수정
 
@@ -45,7 +44,27 @@
 - 최종 Ruff·서식·`git diff --check`와 변경 문서의 상대 링크를 확인한다. 기존 Starlette/httpx 사용 중단 예정 경고는 남아 있다.
 - 격리 프로젝트는 `shortform-sns-84ae`, 전용 이미지는 `shortform-harness:sns-84ae-integration`이다. Docker 복구 후 추가 빌드 없이 현재 소스로 전체 통합 검사를 완료했다. 실제 계정 테스트는 별도 `shortform-sns-real-84ae` 프로젝트와 비공개 자격 증명을 사용하며 일반 통합 환경과 분리한다.
 
-사용자 승인 후 실제 Google 동의·채널 연결과 합성 영상 1건의 비공개 업로드를 확인했다. YouTube API에서 승인한 채널·제목·비공개·아동용 여부와 처리 완료를 확인했다. 원본 파일의 영상·음성·컨테이너는 각각 10.000초이며 YouTube 메타데이터는 11초로 반환됐다. 변환 차이 원인은 미확인이다. 처음 사용한 가로 영상은 Shorts 조건에 맞지 않아 사용자 지적 후 720×1280, 9:16, 음성 포함 10초의 별도 출력을 검증하고 새 승인 미리보기를 준비했다. 새 세로 출력은 별도 승인 후 1회 비공개 업로드했다. YouTube API에서 720×1280·화면 비율 0.5625·비공개·아동용 아님·처리 완료를 확인했고, YouTube Studio의 Shorts 탭에서 새 영상 ID가 실제로 표시됨을 확인했다. 업로드 ID·영상 URL·자격 증명은 Git 제외된 로컬 기록에만 보관한다. 토큰 철회·플랫폼 업로드 제한·부하·운영 배포는 미검증이다. 자동 중단 감지·재시도·실패 작업의 재전송·다중 사용자 인증은 제공하지 않는다. 실제 업로드는 채널·출력 버전·제목·공개 범위에 대한 별도 명시적 승인 후에만 진행한다.
+사용자 승인 후 실제 Google 동의·채널 연결과 합성 영상 1건의 비공개 업로드를 확인했다.
+
+YouTube API에서 승인한 채널·제목·비공개·아동용 여부와 처리 완료를 확인했다.
+
+원본 파일의 영상·음성·컨테이너는 각각 10.000초이며 YouTube 메타데이터는 11초로 반환됐다.
+
+변환 차이 원인은 미확인이다.
+
+처음 사용한 가로 영상은 Shorts 조건에 맞지 않아 사용자 지적 후 720×1280, 9:16, 음성 포함 10초의 별도 출력을 검증하고 새 승인 미리보기를 준비했다.
+
+새 세로 출력은 별도 승인 후 1회 비공개 업로드했다.
+
+YouTube API에서 720×1280·화면 비율 0.5625·비공개·아동용 아님·처리 완료를 확인했고, YouTube Studio의 Shorts 탭에서 새 영상 ID가 실제로 표시됨을 확인했다.
+
+업로드 ID·영상 URL·자격 증명은 Git 제외된 로컬 기록에만 보관한다.
+
+토큰 철회·플랫폼 업로드 제한·부하·운영 배포는 미검증이다.
+
+자동 중단 감지·재시도·실패 작업의 재전송·다중 사용자 인증은 제공하지 않는다.
+
+실제 업로드는 채널·출력 버전·제목·공개 범위에 대한 별도 명시적 승인 후에만 진행한다.
 
 ## 최종 통합과 정리 — 2026-11-17
 
@@ -53,3 +72,10 @@
 - 기존 미커밋 변경은 Git 제외된 로컬 보존 기록과 대조한다. 실제 계정 설정·합성 영상·검증 기록은 공개 커밋에 넣지 않는다. 원격 푸시·Wiki 게시는 요청 범위에 없다.
 - 정확한 커밋 후보는 기본 253개·실제 PostgreSQL·Redis·Celery·Chromium 통합 58개와 Ruff·서식·Alembic SQL 생성을 통과했다. 기존 전사·자막 미커밋 작업을 포함한 작업 폴더는 기본 284개를 통과했다. Windows 임시 경로 오류와 통합 전용 AI 환경변수 혼입은 별도 Linux 검사 환경 및 기본 환경 분리로 해결했다. 테스트 조건은 약화하지 않았다.
 - 실계정 비공개 자료는 Git 제외 `.artifacts/sns-real-test-84ae`에 해시 검증해 보존했다. 실계정 테스트 컨테이너·네트워크만 제거하고 DB 볼륨과 게시된 영상은 보존한다. 별도 SNS 워크트리는 병합 이력 보존 후 제거한다.
+
+<details>
+<summary>작성 시점과 상태 이력</summary>
+
+> 상태: 로컬 구현·기본/실제 인프라 통과·실제 비공개 Shorts 분류 확인 · 기준일: 2026-11-16 · 유지관리: 프로젝트 개발자
+
+</details>
