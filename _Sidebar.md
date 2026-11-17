@@ -30,7 +30,7 @@
 <details>
 <summary>음성 전사·자막·추천</summary>
 
-- [실패 경로 E2E 구현 계획](https://github.com/Juhye0k/short-form/wiki/05-development-failure-path-testing)
+- [실패 경로 E2E 구현과 실행](https://github.com/Juhye0k/short-form/wiki/05-development-failure-path-testing)
 - [Groq 무료 전사·추천 설정](https://github.com/Juhye0k/short-form/wiki/05-development-groq-free-ai)
 - [하이라이트 추천 실행과 검증](https://github.com/Juhye0k/short-form/wiki/05-development-highlight-recommendations)
 - [추천 피드백과 반복 개선](https://github.com/Juhye0k/short-form/wiki/05-development-recommendation-improvement-loop)
@@ -98,7 +98,7 @@
 - [VIDEO-005-SUBTITLES: 긴 전사 구간의 표시 자막 분리](https://github.com/Juhye0k/short-form/wiki/05-development-harness-changes-video-005-subtitles)
 - [사용자 인증·데이터 관리 계획](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-auth-data-plan)
 - [입력부터 편집·출력·업로드까지 연결](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-complete-flow)
-- [실패 경로 E2E 계획](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-failure-path-plan)
+- [실패 경로 E2E 계획과 구현](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-failure-path-plan)
 - [로컬 영상 입력과 비동기 검증](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-local-video-upload)
 - [미반영 작업의 main 통합](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-main-integration)
 - [프롬프트·결과 기록을 하네스 완료 절차에 연결](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-prompt-result-records)
