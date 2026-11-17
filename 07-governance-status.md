@@ -1,10 +1,14 @@
 # 구현 현황과 검증 기록
 
+> 게시 기준: [PR #5](https://github.com/Juhye0k/short-form/pull/5) 검토 중(main 미병합) · [게시 원본 커밋 0167efd](https://github.com/Juhye0k/short-form/commit/0167efd63d57196b34a80f16ab64aa8ce9773ef8). 본문의 로컬 작업 기록 이후 원격 푸시·Wiki 동기화를 진행했습니다.
+
 > 상태: 2026-11-16 기준 스냅샷 · 기준일: 2026-11-16 · 유지관리: 프로젝트 개발자
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [카테고리 목차](https://github.com/Juhye0k/short-form/wiki/07-governance)
 
 ## 현재 상태
+
+SNS-006 실제 계정 검증 완료: OAuth 채널 연결 후 승인된 720×1280·음성 포함 10초 합성 출력을 비공개로 업로드했다. YouTube API의 채널·제목·비공개·아동용 여부·처리 완료와 Studio Shorts 탭의 실제 분류를 확인했다. SNS 분리 워크트리의 기본 151개·통합 54개가 통과했다. OAuth 실패 코드 비노출과 오류 안내 유지 회귀 검사를 반영하며, 통합 브랜치의 기존 로그 보호·초안 재작성·상태 조회 경쟁 수정은 보존한다. [상세 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-changes-sns-006-upload). 자동 세로 변환·운영 배포·원격 게시를 완료한 것으로 설명하지 않는다.
 
 전사 자동 검수 로컬 구현: 규칙·선택 신뢰도 기반 의심 구간, 음성 Range 재생, 버전별 사람 판정과 revision 충돌 검사, 보고서·비표시 구간 표본을 추가했다. 기본 검사 **251개**, 실제 PostgreSQL·Redis·Celery·FFmpeg·Chromium 통합 **57개** 통과. [전사 검수 안내](https://github.com/Juhye0k/short-form/wiki/05-development-transcript-review). 기존 전사를 자동 재호출하지 않으며 새 Groq 분석은 quality-v3 캐시를 사용한다. 실제 탐지 품질·검수 시간 절감은 아직 평가하지 않았다.
 
@@ -28,16 +32,16 @@ VIDEO-002의 CLI·비동기 API는 [PR #1](https://github.com/Juhye0k/short-form
 
 | 항목 | 상태 | 근거 |
 |---|---|---|
-| FastAPI 생존·준비 점검 | 구현 | [main.py](https://github.com/Juhye0k/short-form/blob/main/app/main.py) |
-| DB 연결·migration 환경 | 구현 | [db.py](https://github.com/Juhye0k/short-form/blob/main/app/db.py), [migrations](https://github.com/Juhye0k/short-form/blob/main/migrations) |
-| Redis·Celery 진단 | 구현 | [worker.py](https://github.com/Juhye0k/short-form/blob/main/app/worker.py) |
-| Compose·CI·검사 | 구현 | [compose.yaml](https://github.com/Juhye0k/short-form/blob/main/compose.yaml), [CI](https://github.com/Juhye0k/short-form/blob/main/.github/workflows/ci.yml) |
+| FastAPI 생존·준비 점검 | 구현 | [main.py](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/app/main.py) |
+| DB 연결·migration 환경 | 구현 | [db.py](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/app/db.py), [migrations](https://github.com/Juhye0k/short-form/tree/0167efd63d57196b34a80f16ab64aa8ce9773ef8/migrations) |
+| Redis·Celery 진단 | 구현 | [worker.py](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/app/worker.py) |
+| Compose·CI·검사 | 구현 | [compose.yaml](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/compose.yaml), [CI](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/.github/workflows/ci.yml) |
 | 업무 테이블·API | 로컬 구현 | video_jobs, 접수·조회·다운로드 API |
-| 링크 입력·10초 추출 CLI | 로컬 구현 | [실행·계약](https://github.com/Juhye0k/short-form/wiki/05-development-video-extraction), [서비스](https://github.com/Juhye0k/short-form/blob/main/app/services/video.py) |
+| 링크 입력·10초 추출 CLI | 로컬 구현 | [실행·계약](https://github.com/Juhye0k/short-form/wiki/05-development-video-extraction), [서비스](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/app/services/video.py) |
 | 링크 입력·업무 워커 연결 | 로컬 구현 | 기존 영상 서비스를 Celery에 연결; 웹 업로드 미구현 |
 | 전사 기반 AI 추천·선택 추출 | 구현·로컬 검증 완료 | VIDEO-004, 제공자 대역 통합 검사 / 실제 모델 품질 미평가 |
 | 다운로드 API / 웹 화면 / 자막 편집 | API·추출 화면 구현 / 자막 편집 미구현 | VIDEO-003은 지정 구간 추출 흐름 |
-| YouTube 업로드 | 로컬 구현·실제 게시 미검증 | SNS-006, 브라우저 세션별 OAuth·최종 확인·제공자 대역 검사 |
+| YouTube 업로드 | 로컬 구현·실제 비공개 Shorts 분류 확인 | SNS-006, 브라우저 세션별 OAuth·최종 확인·제공자 대역 검사 |
 | 일반 사용자 인증·운영 배포·자동 복구 | 미구현 | SNS 세션은 전체 서비스 사용자 인증을 대신하지 않음 |
 | 카테고리형 프로젝트 위키 | 작성 | [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) |
 

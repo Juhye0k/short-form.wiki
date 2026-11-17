@@ -1,10 +1,12 @@
 # Shortform 프로젝트 위키
 
+> 게시 기준: [PR #5](https://github.com/Juhye0k/short-form/pull/5) 검토 중(main 미병합) · [게시 원본 커밋 0167efd](https://github.com/Juhye0k/short-form/commit/0167efd63d57196b34a80f16ab64aa8ce9773ef8). 본문의 로컬 작업 기록 이후 원격 푸시·Wiki 동기화를 진행했습니다.
+
 > 기준일: 2026-11-15 · 대상: 처음 합류한 개발자와 프로젝트 검토자
 
 롱폼 영상에서 복수 하이라이트를 추천하고, 사용자가 자막을 수정해 숏폼으로 출력하는 서비스를 만든다. 개발 과정에서는 AI 코딩 에이전트의 변경을 검증할 하네스도 함께 개선한다.
 
-**10초 추출과 한국어 전사 기반 하이라이트 추천·선택 추출을 연결했다.** 추천 AI는 기본 비활성화이며 실제 모델 품질은 미평가다. SNS-006은 [확인 후 YouTube 업로드](https://github.com/Juhye0k/short-form/wiki/05-development-youtube-upload)를 추가하며 실제 계정·게시 검증은 수행하지 않았다. 자막 편집·운영 배포·자동 복구는 후속 단계다. [추천 실행 안내](https://github.com/Juhye0k/short-form/wiki/05-development-highlight-recommendations)와 [현황](https://github.com/Juhye0k/short-form/wiki/07-governance-status)에서 검증 범위를 확인한다.
+**10초 추출과 한국어 전사 기반 하이라이트 추천·선택 추출을 연결했다.** 추천 AI는 기본 비활성화이며 실제 모델 품질은 미평가다. SNS-006은 [확인 후 YouTube 업로드](https://github.com/Juhye0k/short-form/wiki/05-development-youtube-upload)를 추가하며 별도 승인된 합성 영상으로 실제 비공개 Shorts 업로드·Studio 분류를 확인했다. 자막 편집·운영 배포·자동 복구는 후속 단계다. [추천 실행 안내](https://github.com/Juhye0k/short-form/wiki/05-development-highlight-recommendations)와 [현황](https://github.com/Juhye0k/short-form/wiki/07-governance-status)에서 검증 범위를 확인한다.
 
 공식 문서 열람 위치는 [GitHub Wiki](https://github.com/Juhye0k/short-form/wiki)다. 카테고리별 목차와 사이드바에서 세부 문서를 탐색한다. 코드 저장소의 wiki/ 폴더에는 게시 원본을 보관한다.
 
@@ -42,4 +44,4 @@
 
 구현 사실은 코드·검사 근거와 함께, 계획은 완료 조건과 함께 읽는다. 정하지 않은 공급자·일정·품질 목표는 임의로 확정하지 않는다. 문서를 추가할 때는 [작성 규칙](https://github.com/Juhye0k/short-form/wiki/07-governance-document-guide)을 따른다.
 
-[저장소 README](https://github.com/Juhye0k/short-form/blob/main/README.md) · [작업 규칙](https://github.com/Juhye0k/short-form/blob/main/AGENTS.md) · [아키텍처 SVG](https://github.com/Juhye0k/short-form/blob/main/docs/architecture.svg)
+[저장소 README](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/README.md) · [작업 규칙](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/AGENTS.md) · [아키텍처 SVG](https://github.com/Juhye0k/short-form/blob/0167efd63d57196b34a80f16ab64aa8ce9773ef8/docs/architecture.svg)

@@ -1,6 +1,8 @@
 # 6단계 — 확인 후 SNS 업로드
 
-> 상태: YouTube 우선 로컬 구현 · 실제 게시 미검증 · 기준일: 2026-11-16 · 유지관리: 프로젝트 개발자
+> 게시 기준: [PR #5](https://github.com/Juhye0k/short-form/pull/5) 검토 중(main 미병합) · [게시 원본 커밋 0167efd](https://github.com/Juhye0k/short-form/commit/0167efd63d57196b34a80f16ab64aa8ce9773ef8). 본문의 로컬 작업 기록 이후 원격 푸시·Wiki 동기화를 진행했습니다.
+
+> 상태: YouTube 우선 로컬 구현 · 실제 비공개 Shorts 업로드·분류 확인 · 기준일: 2026-11-16 · 유지관리: 프로젝트 개발자
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [단계 목차](https://github.com/Juhye0k/short-form/wiki/02-delivery)
 

@@ -1,5 +1,7 @@
 # 단계별 실행 계획
 
+> 게시 기준: [PR #5](https://github.com/Juhye0k/short-form/pull/5) 검토 중(main 미병합) · [게시 원본 커밋 0167efd](https://github.com/Juhye0k/short-form/commit/0167efd63d57196b34a80f16ab64aa8ce9773ef8). 본문의 로컬 작업 기록 이후 원격 푸시·Wiki 동기화를 진행했습니다.
+
 > 상태: 진행 계획 · 기준일: 2026-11-16 · 유지관리: 프로젝트 개발자
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [카테고리 목차](https://github.com/Juhye0k/short-form/wiki/02-delivery)
@@ -10,7 +12,7 @@ VIDEO-005는 [Groq 무료 연동](https://github.com/Juhye0k/short-form/wiki/05-
 
 전사와 추천은 독립 설정이며 현재 기본은 Groq 전사·추천 비활성이다. 먼저 대사와 시간 정보만 평가하고, 이후 저장된 전사를 추천 실험에 재사용한다.
 
-일정은 주 단위 약속보다 **진입 조건과 완료 증거**로 관리한다. 단계 문서를 작성했다고 구현이 끝난 것은 아니다. VIDEO-004는 전사 기반 추천·선택 추출을 구현한다. SNS-006은 성공 출력의 YouTube 업로드를 추가하며 실제 게시 미검증이다. 실제 모델 품질 평가와 자막 편집은 후속 작업이다.
+일정은 주 단위 약속보다 **진입 조건과 완료 증거**로 관리한다. 단계 문서를 작성했다고 구현이 끝난 것은 아니다. VIDEO-004는 전사 기반 추천·선택 추출을 구현한다. SNS-006은 성공 출력의 YouTube 업로드를 추가하며 실제 비공개 Shorts 업로드·분류 확인이다. 실제 모델 품질 평가와 자막 편집은 후속 작업이다.
 
 | 단계 | 질문 | 산출물 | 현재 상태 |
 |---|---|---|---|
@@ -20,7 +22,7 @@ VIDEO-005는 [Groq 무료 연동](https://github.com/Juhye0k/short-form/wiki/05-
 | [3. 웹 MVP](https://github.com/Juhye0k/short-form/wiki/02-delivery-phase-03-web-mvp) | 사용자가 끝까지 사용할 수 있는가? | 샘플 후보·편집·다운로드 | VIDEO-003 지정 구간 추출 웹 흐름 구현, 후보·편집은 후속 |
 | [4. AI와 평가](https://github.com/Juhye0k/short-form/wiki/02-delivery-phase-04-ai-evaluation) | 실제 추천이 쓸 만한가? | 다중 신호 분석·평가·회귀 검사 | 전사 기반 파이프라인 구현·로컬 검증 완료; 실제 품질과 다중 신호는 후속 |
 | [5. 새 기능·공개 준비](https://github.com/Juhye0k/short-form/wiki/02-delivery-phase-05-extension) | 무엇을 개선하고 어디까지 공개할 것인가? | 개선 실험·운영 검증·시연 | 계획 |
-| [6. SNS 업로드](https://github.com/Juhye0k/short-form/wiki/02-delivery-phase-06-sns-upload) | 확인한 출력만 한 번 전송하는가? | OAuth·최종 확인·중복·미확정 처리 | YouTube 로컬 구현, 실제 게시 미검증 |
+| [6. SNS 업로드](https://github.com/Juhye0k/short-form/wiki/02-delivery-phase-06-sns-upload) | 확인한 출력만 한 번 전송하는가? | OAuth·최종 확인·중복·미확정 처리 | YouTube 로컬 구현, 실제 비공개 Shorts 업로드·분류 확인 |
 
 ## 의존 관계
 
