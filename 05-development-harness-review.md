@@ -1,5 +1,7 @@
 # 코드 리뷰와 완료 기준
 
+> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
+
 > 상태: 개발 규칙 · 기준일: 2026-11-15 · 유지관리: 프로젝트 개발자
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [하네스 목차](https://github.com/Juhye0k/short-form/wiki/05-development-harness)
@@ -34,10 +36,11 @@
 - 기본 검사 통과, 관련 통합 검사 결과 또는 미실행 이유를 남겼다.
 - 실제로 실행하지 않은 모델·배포·서비스 연결을 완료로 표현하지 않는다.
 - 변경 diff에 개인 자료·키·영상·.env가 없다.
+- 의미 있는 작업의 [프롬프트·결과 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records)에 요청과 실제 결과, 사람·AI의 기여, 검증 근거와 한계를 남겼다. 완료 보고에 기록 링크와 Wiki 게시 여부를 적었다.
 - 푸시했다면 해당 커밋의 CI 결과를 확인한다.
 
 AI의 '문제없음' 의견은 테스트나 사람의 검토를 대체하지 않는다. 모델 변경의 추천 품질은 [AI 평가 설계](https://github.com/Juhye0k/short-form/wiki/02-delivery-phase-04-ai-evaluation)로 확인한다.
 
 ## PR 설명
 
-[저장소 양식](https://github.com/Juhye0k/short-form/blob/413b412/.github/pull_request_template.md)을 사용해 문제·변경·검증·남은 위험을 기술한다. 실패했던 접근을 시간순으로 나열하기보다 최종 동작과 판단 근거를 적는다.
+[저장소 양식](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/.github/pull_request_template.md)을 사용해 문제·변경·검증·남은 위험을 기술한다. 실패했던 접근을 시간순으로 나열하기보다 최종 동작과 판단 근거를 적는다.

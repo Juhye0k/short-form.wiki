@@ -23,3 +23,11 @@
 - [YouTube 계정 연결과 확인 후 업로드 — SNS-006](https://github.com/Juhye0k/short-form/wiki/05-development-youtube-upload)
 
 - [Groq 무료 전사·추천 설정](https://github.com/Juhye0k/short-form/wiki/05-development-groq-free-ai)
+
+- [프롬프트·결과 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records)
+
+- [Google 로그인·자료 관리](https://github.com/Juhye0k/short-form/wiki/05-development-user-auth-data)
+
+- [숏츠 자막·웹 검증](https://github.com/Juhye0k/short-form/wiki/05-development-shorts-display-policy)
+
+- [추천 평가·반복 개선](https://github.com/Juhye0k/short-form/wiki/05-development-recommendation-improvement-loop)

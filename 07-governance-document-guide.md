@@ -1,5 +1,7 @@
 # 위키 작성·변경 규칙
 
+> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
+
 > 상태: 문서 관리 기준 · 기준일: 2026-11-15 · 유지관리: 프로젝트 개발자
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [카테고리 목차](https://github.com/Juhye0k/short-form/wiki/07-governance)
@@ -18,6 +20,8 @@
 - 현황 문서: 커밋·검사 결과·미구현 상태.
 
 같은 상세 설명을 여러 문서에 복사하지 않고 기준 문서에 링크한다. 루트 README는 실행 입구이며 전체 설계서가 아니다. 기존 docs/architecture.md와 docs/harness.md는 이전 링크를 유지하는 안내 문서다.
+
+프롬프트·결과와 포트폴리오 근거는 [작업 기록 절차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records)를 따른다. 공개 가능한 프롬프트 발췌 또는 비식별 요약을 사용하고, 원문·일부 생략·요약 여부를 표시한다. 원본 대화 전체·개인 자료·비밀값은 게시하지 않는다. 로컬 기록 갱신과 GitHub Wiki 게시 상태를 구분한다.
 
 ## 상태 표기
 

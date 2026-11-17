@@ -1,10 +1,14 @@
 # 추천 품질 기준선 측정 — VIDEO-005
 
+> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
+
 > 상태: 평가 도구 준비 / 실제 모델 실행·품질 평가 미실행
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [개발 목차](https://github.com/Juhye0k/short-form/wiki/05-development)
 
 ## 목적과 현재 경계
+
+선택·수정 이유 기록과 개선 회차 비교, 검사 기반 반복 실행은 [추천 개선 루프](https://github.com/Juhye0k/short-form/wiki/05-development-recommendation-improvement-loop)를 따른다. 전용 화면보다 기존 도구로 수작업 1~3회를 먼저 수행한다.
 
 VIDEO-004의 자동 검사는 처리 계약을 검증한다. VIDEO-005는 실제 한국어 대화·인터뷰에서 추천 후보가 쓸 만한지 사람이 평가한다. 현재 선택은 [Groq 무료 모드](https://github.com/Juhye0k/short-form/wiki/05-development-groq-free-ai)이며 예산은 0원이다. 실제 실행에는 외부 전송이 허용된 영상, Groq Free 계정 확인, 로컬 키 설정이 필요하다. Azure·OpenAI 유료 경로는 이번 평가에서 활성화하지 않는다.
 

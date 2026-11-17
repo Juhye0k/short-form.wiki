@@ -1,5 +1,7 @@
 # 개발 하네스 시작하기
 
+> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
+
 비동기 작업의 추가 계약은 [VIDEO-002 요구사항과 검증](https://github.com/Juhye0k/short-form/wiki/05-development-harness-video-002-requirements)을 따른다.
 
 > 상태: 현재 파일 구조·관리 기준 · 기준일: 2026-11-15 · 유지관리: 프로젝트 개발자
@@ -10,34 +12,36 @@
 
 ## 처음 읽는 순서
 
-1. [작업 규칙](https://github.com/Juhye0k/short-form/blob/413b412/AGENTS.md)과 [작업 절차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-workflow)
+1. [작업 규칙](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/AGENTS.md)과 [작업 절차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-workflow)
 2. [요구사항과 검사 연결](https://github.com/Juhye0k/short-form/wiki/05-development-harness-requirements-map)
 3. [검증 절차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-verification)와 [리뷰·완료 기준](https://github.com/Juhye0k/short-form/wiki/05-development-harness-review)
 4. [실패와 개선 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-changes)
+5. [프롬프트·결과와 포트폴리오 근거 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records)
 
 ## 무엇을 바꿀 때 어디를 수정하는가
 
 | 변경 목적 | 기준 파일 | 함께 확인할 곳 |
 |---|---|---|
-| AI의 작업 범위·판단·완료 규칙 | [AGENTS.md](https://github.com/Juhye0k/short-form/blob/413b412/AGENTS.md) | 작업 절차; 상세 명령은 복제하지 않음 |
+| AI의 작업 범위·판단·완료 규칙 | [AGENTS.md](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/AGENTS.md) | 작업 절차; 상세 명령은 복제하지 않음 |
 | 작업 시작·검사·보고 순서 | [workflow.md](https://github.com/Juhye0k/short-form/wiki/05-development-harness-workflow) | AGENTS.md의 안내 |
-| 제품 요구사항·허용 오차 | [영상 계약](https://github.com/Juhye0k/short-form/wiki/05-development-video-extraction), [domain](https://github.com/Juhye0k/short-form/blob/413b412/app/domain/video.py) | 연결표·해당 테스트; 문서만 바꿔 검사를 약화하지 않음 |
-| 회귀 검사 추가·분류 | [tests](https://github.com/Juhye0k/short-form/blob/413b412/tests/README.md) | 연결표·검증 절차 |
-| 공통 검사 명령 | [verify.py](https://github.com/Juhye0k/short-form/blob/413b412/scripts/verify.py) | CI와 검증 절차 |
-| CI 환경·필수 실행 단계 | [ci.yml](https://github.com/Juhye0k/short-form/blob/413b412/.github/workflows/ci.yml) | 로컬 검사와의 차이·권한 |
-| Python 의존성 | [pyproject.toml](https://github.com/Juhye0k/short-form/blob/413b412/pyproject.toml), [uv.lock](https://github.com/Juhye0k/short-form/blob/413b412/uv.lock) | uv로 함께 갱신 |
+| 제품 요구사항·허용 오차 | [영상 계약](https://github.com/Juhye0k/short-form/wiki/05-development-video-extraction), [domain](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/domain/video.py) | 연결표·해당 테스트; 문서만 바꿔 검사를 약화하지 않음 |
+| 회귀 검사 추가·분류 | [tests](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/tests/README.md) | 연결표·검증 절차 |
+| 공통 검사 명령 | [verify.py](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/scripts/verify.py) | CI와 검증 절차 |
+| CI 환경·필수 실행 단계 | [ci.yml](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/.github/workflows/ci.yml) | 로컬 검사와의 차이·권한 |
+| Python 의존성 | [pyproject.toml](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/pyproject.toml), [uv.lock](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/uv.lock) | uv로 함께 갱신 |
 | 외부 도구 설치 | [영상 실행 안내](https://github.com/Juhye0k/short-form/wiki/05-development-video-extraction) | 로컬·CI의 FFmpeg 차이와 검증 기록 |
-| 리뷰·완료 보고 | [review.md](https://github.com/Juhye0k/short-form/wiki/05-development-harness-review), [PR 양식](https://github.com/Juhye0k/short-form/blob/413b412/.github/pull_request_template.md) | 실행·미실행 검사의 근거 |
+| 리뷰·완료 보고 | [review.md](https://github.com/Juhye0k/short-form/wiki/05-development-harness-review), [PR 양식](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/.github/pull_request_template.md) | 실행·미실행 검사의 근거 |
 | 반복 실패를 막는 개선 | [changes](https://github.com/Juhye0k/short-form/wiki/05-development-harness-changes) | 재현 검사·관련 요구사항 |
+| 사용자 프롬프트·작업 결과·포트폴리오 근거 | [작업 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records), [양식](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-template) | 코드·검사·개선 기록을 작업 ID로 연결 |
 
 ## 제품 구현과의 경계
 
 `app/`의 다운로드·추출·길이 검사·프로세스 제한은 제품 구현이다. `tests/`는 그 동작을 판정하고, 공통 검사 명령과 CI가 실행한다. 개발용 Compose는 인프라 재현에 사용하지만 코딩 에이전트 권한을 제한하는 장치는 아니다. 파일·명령·네트워크 권한은 에이전트 실행 환경에서 별도로 설정한다.
 
-제품의 `result.json`은 영상 처리 결과이며 개발 이력이 아니다. 개발 기록은 작업 ID에 연결한 개선 문서·Issue·PR에 남긴다. 원본 대화·민감한 로그는 공개 문서에 넣지 않는다.
+제품의 `result.json`은 영상 처리 결과이며 개발 이력이 아니다. 개발 기록은 작업 ID에 연결한 프롬프트·결과 기록·개선 문서·Issue·PR에 남긴다. 공개 가능한 프롬프트 발췌와 결과 요약만 기록하며 원본 대화 전체·민감한 로그는 공개 문서에 넣지 않는다.
 
 ## 현재 제공하는 것과 한계
 
-지침, 의존성 잠금, 자동 검사, CI 설정, 리뷰 기준과 수동 개선 기록을 제공한다. 자동 AI 코드 리뷰·프롬프트 성과 수집·자동 수정 에이전트는 아직 없다. CI 파일이 존재해도 GitHub 병합 보호가 설정되었다는 뜻은 아니다.
+지침, 의존성 잠금, 자동 검사, CI 설정, 리뷰 기준과 수동 개선 기록을 제공한다. 프롬프트·결과는 작업을 수행하는 에이전트가 문서로 작성·갱신한다. 자동 대화 수집·프롬프트 성과 집계·자동 AI 코드 리뷰·자동 수정 에이전트는 아직 없다. CI 파일이 존재해도 GitHub 병합 보호가 설정되었다는 뜻은 아니다.
 
 공식 열람 위치는 GitHub Wiki이며 이 폴더는 게시 원본이다. 이번 구조 정리는 로컬 변경이며, 원격 게시 완료와 구분한다. 이전 문서 경로는 안내 페이지로 유지한다.

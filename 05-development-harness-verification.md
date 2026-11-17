@@ -1,5 +1,7 @@
 # 검증 계층과 실행 방법
 
+> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
+
 > 상태: 현재 검사 + 후속 평가 방향 · 기준일: 2026-11-15 · 유지관리: 프로젝트 개발자
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [하네스 목차](https://github.com/Juhye0k/short-form/wiki/05-development-harness)
@@ -29,7 +31,7 @@ uv run python scripts/verify.py
 
 ## 검사 선택 실행
 
-검사 파일의 배치와 선택 실행은 [tests 안내](https://github.com/Juhye0k/short-form/blob/413b412/tests/README.md)를 참고한다. `pytest tests/unit`, `pytest tests/process`, `pytest tests/media`로 각각 실행할 수 있다. 전체 수집은 `uv run python -m pytest --collect-only -q`로 확인한다. `integration` 마커와 기본 검사 제외 규칙은 유지한다.
+검사 파일의 배치와 선택 실행은 [tests 안내](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/tests/README.md)를 참고한다. `pytest tests/unit`, `pytest tests/process`, `pytest tests/media`로 각각 실행할 수 있다. 전체 수집은 `uv run python -m pytest --collect-only -q`로 확인한다. `integration` 마커와 기본 검사 제외 규칙은 유지한다.
 
 ## 실제 워커 통합 검사 — 격리 환경
 
@@ -45,6 +47,8 @@ docker compose -f compose.integration.yaml down --volumes
 통합 이미지에는 tests와 개발 의존성을 포함한다. 일반 production 이미지는 포함하지 않는다. 테스트 워커는 다운로드만 합성 영상 복사로 대체하며 실제 HTTP·DB·Redis·Celery·FFmpeg·다운로드를 검사한다. `RUN_INTEGRATION=1`은 DB/진단, `RUN_VIDEO_INTEGRATION=1`은 이 전용 워커가 필요한 영상 흐름을 활성화한다.
 
 VIDEO-003부터 같은 runner가 Playwright Chromium 브라우저 검사도 실행한다. 테스트 이미지에 Chromium·시스템 라이브러리를 설치하며 production 이미지에는 추가하지 않는다. 실제 영상 흐름과 오류 응답 대역을 분리해 새로고침·중복 제출·통신 오류·미리보기·다운로드를 검증한다.
+
+검증 페이지의 [화면 회귀 검사](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/tests/integration/test_shorts_verification.py)는 390·768·1440·1920px에서 가로 넘침·카드 겹침과 실제 사용 너비를 확인한다. 전체화면 진입·복귀, 새로고침 시 읽기 전용 조회, 표시 품질 미통과 시 SRT 다운로드 차단도 검사한다. 모바일 한 크기의 넘침 검사만으로는 공통 그리드 스타일 때문에 생기는 데스크톱 카드 겹침을 잡을 수 없었다. 원인과 수정 근거는 [작업 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-verification-layout)을 참고한다.
 
 ## CI와 검사 증거
 

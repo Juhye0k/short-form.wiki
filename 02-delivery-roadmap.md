@@ -1,6 +1,8 @@
 # 단계별 실행 계획
 
-> 게시 기준: [PR #5](https://github.com/Juhye0k/short-form/pull/5) 검토 중(main 미병합) · [게시 원본 커밋 0167efd](https://github.com/Juhye0k/short-form/commit/0167efd63d57196b34a80f16ab64aa8ce9773ef8). 본문의 로컬 작업 기록 이후 원격 푸시·Wiki 동기화를 진행했습니다.
+> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
+
+> 게시 이력: 이전 원본 `0167efd`의 PR #5와 세로 출력 샘플 PR #6은 main에 병합됐다. 이번 통합 변경은 `feat/integrate-transcript-quality` 브랜치 게시 대상이며 운영 배포·실제 Google 로그인 검증과 구분한다.
 
 > 상태: 진행 계획 · 기준일: 2026-11-16 · 유지관리: 프로젝트 개발자
 
@@ -8,7 +10,9 @@
 
 ## 단계 운영 원칙
 
-VIDEO-005는 [Groq 무료 연동](https://github.com/Juhye0k/short-form/wiki/05-development-groq-free-ai)과 품질 평가 준비를 진행했다. 로컬 자동 검증은 완료했으며 다음 단계는 Free 계정 키 설정과 승인된 한국어 샘플의 실제 평가다.
+추천 개선은 [RECO-EVAL-001](https://github.com/Juhye0k/short-form/wiki/05-development-recommendation-improvement-loop)에 따라 수작업 평가·수정·재검증 1~3회로 절차를 확인한 뒤 반복 하네스로 옮긴다. 실제 추천 품질 평가와 자율 AI 작업자 연결은 도구 구현과 구분한다.
+
+VIDEO-005는 [Groq 무료 연동](https://github.com/Juhye0k/short-form/wiki/05-development-groq-free-ai)과 승인된 한국어 샘플의 전사 생성을 진행했다. TR-EVAL-002의 [정답 입력·품질 평가](https://github.com/Juhye0k/short-form/wiki/05-development-transcript-quality-evaluation)와 SUB-ALIGN-003의 [구간별 단어 복구](https://github.com/Juhye0k/short-form/wiki/05-development-word-alignment-recovery)를 통합했다. 고정 샘플의 원문·시간 범위 보존은 통과했으나 표시 가독성 초안은 미달이다. 다음은 남은 긴 자막·짧은 표시 개선과 원음을 확인한 정답 전사에 근거한 인식 정확도 평가다. 코드 검사 통과를 실제 품질 통과로 해석하지 않는다.
 
 전사와 추천은 독립 설정이며 현재 기본은 Groq 전사·추천 비활성이다. 먼저 대사와 시간 정보만 평가하고, 이후 저장된 전사를 추천 실험에 재사용한다.
 
@@ -46,3 +50,5 @@ VIDEO-005는 [Groq 무료 연동](https://github.com/Juhye0k/short-form/wiki/05-
 측정 없는 완료 선언, 미실행 검사의 통과 처리, 샘플 응답을 실제 AI 결과로 소개하는 것을 금지한다.
 
 표시 자막 분할·원본 영상 기준 SRT는 VIDEO-005 후속 로컬 구현이다. [제품 초안과 계약](https://github.com/Juhye0k/short-form/wiki/05-development-subtitle-segmentation)을 따르며 내용 편집·자막 합성·실제 가독성 평가는 후속이다.
+
+자막 편집·최종 출력의 첫 단계로 [한국어 자막 포함 세로 영상 샘플](https://github.com/Juhye0k/short-form/wiki/05-development-portrait-subtitle-sample)을 로컬 CLI로 추가한다. 합성 입력의 시간 변환·폰트·여백·출력 검사를 확인하는 범위이며 편집 저장·UI·비동기 업무 출력·실제 발화 정렬은 후속이다. 실행 근거는 해당 작업 기록을 따른다.
