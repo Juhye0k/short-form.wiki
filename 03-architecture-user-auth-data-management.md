@@ -1,14 +1,15 @@
 # Google 로그인과 사용자 데이터 관리 계획 — AUTH-DATA-001
 
-> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
+> 게시 원본: [코드 커밋 9f2762e](https://github.com/Juhye0k/short-form/commit/9f2762e81472e4a18ad744e1cd3654547b6419fd) · main · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44105330718)의 checks·integration 통과. 실계정 로그인 검증은 격리 로컬 환경의 테스트 계정 1개이며 운영 배포는 별도다. 본문의 미게시 표기는 해당 기록 작성 당시 이력이다.
 
-> 상태: 로컬 구현·자동 검사 완료 / 실제 계정 확인 전 · 기준일: 2026-11-17
+
+> 상태: 로컬 구현·격리 환경의 실제 Google 로그인 확인 / 초기 계획 보존 · 기준일: 2026-11-17
 
 [위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [설계 목차](https://github.com/Juhye0k/short-form/wiki/03-architecture)
 
 ## 목표와 범위
 
-후속 요청으로 이 계획을 로컬 구현하고 기본 345개·격리 통합 81개를 통과했다. 실제 설정·기본값·보수적인 사용자 단위 정리 제한은 [실행 안내](https://github.com/Juhye0k/short-form/wiki/05-development-user-auth-data)를 따른다. 아래는 초기 계획이며 실제 계정 검증·배포 완료를 뜻하지 않는다.
+후속 요청으로 이 계획을 로컬 구현하고 기본 345개·격리 통합 81개를 통과했다. 별도 로컬 환경에서 실제 Google 테스트 계정의 로그인·승인·로그아웃도 확인했다. 실제 설정·기본값·보수적인 사용자 단위 정리 제한과 검증 범위는 [실행 안내](https://github.com/Juhye0k/short-form/wiki/05-development-user-auth-data)를 따른다. 아래는 초기 계획이며 운영 배포 완료를 뜻하지 않는다.
 
 Google로 로그인한 사용자가 본인의 영상·분석·전사·검수·출력·YouTube 연결만 조회하고 관리하게 한다. 로그인 여부를 확인하는 인증과, 해당 자료에 접근해도 되는지 확인하는 소유권 검사를 함께 구현한다. 이 문서는 계획이며 현재 API에 인증·삭제 기능이 적용됐다는 의미가 아니다.
 
@@ -18,12 +19,12 @@ Google로 로그인한 사용자가 본인의 영상·분석·전사·검수·�
 
 | 확인한 현재 상태 | 계획에 반영할 내용 |
 |---|---|
-| [VideoJob·Asset](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/models.py)에 사용자 소유자 없음 | 원본과 단독 추출 작업에 소유자 추가, 하위 데이터는 부모 관계로 확인 |
-| [분석 생성](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/adapters/analysis_repository.py)은 asset_id로 기존 원본 재사용 | 원본 소유자까지 확인하고 같은 사용자의 원본·전사만 재사용 |
-| [작업·다운로드](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/api/jobs.py), [분석](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/api/analyses.py)은 ID로 조회 | 조회·수정·추출·다운로드 모두 서버의 사용자 범위로 제한 |
-| [SNS](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/api/sns.py)는 브라우저 쿠키 해시를 owner로 사용 | 서비스 user_id에 연결하고 영상 소유자와 업로드 계정 소유자를 함께 확인 |
-| [SNS 출력 조회](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/services/sns.py)는 job_id를 전달 | 초안 생성·최종 확인·워커 실행 시 같은 사용자 소유인지 확인 |
-| [검증 자료](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/api/verification.py)도 분석 ID로 파일 제공 | 검증 JSON·PNG·MP4·보고서와 음성 Range 요청까지 동일하게 보호 |
+| [VideoJob·Asset](https://github.com/Juhye0k/short-form/blob/9f2762e81472e4a18ad744e1cd3654547b6419fd/app/models.py)에 사용자 소유자 없음 | 원본과 단독 추출 작업에 소유자 추가, 하위 데이터는 부모 관계로 확인 |
+| [분석 생성](https://github.com/Juhye0k/short-form/blob/9f2762e81472e4a18ad744e1cd3654547b6419fd/app/adapters/analysis_repository.py)은 asset_id로 기존 원본 재사용 | 원본 소유자까지 확인하고 같은 사용자의 원본·전사만 재사용 |
+| [작업·다운로드](https://github.com/Juhye0k/short-form/blob/9f2762e81472e4a18ad744e1cd3654547b6419fd/app/api/jobs.py), [분석](https://github.com/Juhye0k/short-form/blob/9f2762e81472e4a18ad744e1cd3654547b6419fd/app/api/analyses.py)은 ID로 조회 | 조회·수정·추출·다운로드 모두 서버의 사용자 범위로 제한 |
+| [SNS](https://github.com/Juhye0k/short-form/blob/9f2762e81472e4a18ad744e1cd3654547b6419fd/app/api/sns.py)는 브라우저 쿠키 해시를 owner로 사용 | 서비스 user_id에 연결하고 영상 소유자와 업로드 계정 소유자를 함께 확인 |
+| [SNS 출력 조회](https://github.com/Juhye0k/short-form/blob/9f2762e81472e4a18ad744e1cd3654547b6419fd/app/services/sns.py)는 job_id를 전달 | 초안 생성·최종 확인·워커 실행 시 같은 사용자 소유인지 확인 |
+| [검증 자료](https://github.com/Juhye0k/short-form/blob/9f2762e81472e4a18ad744e1cd3654547b6419fd/app/api/verification.py)도 분석 ID로 파일 제공 | 검증 JSON·PNG·MP4·보고서와 음성 Range 요청까지 동일하게 보호 |
 | 만료 정리·사용자 삭제 기능 없음 | 보관 기한·삭제 접수·진행 조회·안전한 파일 정리를 추가 |
 
 ## 로그인과 세션

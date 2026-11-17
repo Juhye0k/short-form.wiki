@@ -1,6 +1,7 @@
 # 프롬프트·결과와 포트폴리오 근거 기록
 
-> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
+> 게시 원본: [코드 커밋 9f2762e](https://github.com/Juhye0k/short-form/commit/9f2762e81472e4a18ad744e1cd3654547b6419fd) · main · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44105330718)의 checks·integration 통과. 실계정 로그인 검증은 격리 로컬 환경의 테스트 계정 1개이며 운영 배포는 별도다. 본문의 미게시 표기는 해당 기록 작성 당시 이력이다.
+
 
 > 상태: 작업 기록 절차 · 기준일: 2026-11-17 · 유지관리: 프로젝트 개발자
 
@@ -30,7 +31,7 @@
 
 `문제·제약 → 사용자가 정한 방향과 판단 → AI가 수행한 작업 → 검증된 결과와 근거 → 남은 한계·배운 점`으로 정리한다. AI가 작성한 코드를 본인이 직접 작성했다고 바꾸거나, 에이전트가 선택한 구현 방식을 사용자의 결정으로 기록하지 않는다. 사용자 검수 여부를 알 수 없으면 미확인으로 둔다.
 
-수치 성과에는 기준 입력·비교 대상·측정 방법을 붙인다. 전후 측정이 없으면 시간 단축률이나 품질 향상률을 만들지 않는다. 한 작업의 성공을 프롬프트나 하네스 전반의 개선으로 일반화하지 않는다. 비교 실험은 [작업 규칙](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/AGENTS.md)의 동일 조건 원칙을 따른다.
+수치 성과에는 기준 입력·비교 대상·측정 방법을 붙인다. 전후 측정이 없으면 시간 단축률이나 품질 향상률을 만들지 않는다. 한 작업의 성공을 프롬프트나 하네스 전반의 개선으로 일반화하지 않는다. 비교 실험은 [작업 규칙](https://github.com/Juhye0k/short-form/blob/9f2762e81472e4a18ad744e1cd3654547b6419fd/AGENTS.md)의 동일 조건 원칙을 따른다.
 
 ## Wiki 게시와 현재 한계
 
@@ -42,10 +43,10 @@
 
 | 기록 ID | 문제·작업 | 결과 상태 | Wiki 게시 |
 |---|---|---|---|
-| 2026-11-17-recommendation-manual-review | [추천 평가 웹 연결과 Groq 접근 거부 진단](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-recommendation-manual-review) | 웹 저장 검사·오류 분류 수정, 실제 추천은 접근 거부로 미완료 | 이번 게시본 포함 |
-| 2026-11-17-auth-data-plan | [Google 로그인과 사용자 데이터 관리 구현](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-auth-data-plan) | 로컬 구현·검증 / 실계정 확인 전 | 이번 게시본 포함 |
-| 2026-11-17-verification-layout | [검증 화면 레이아웃과 전체화면 수정](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-verification-layout) | 로컬 수정·검증 완료 | 이번 게시본 포함 |
-| 2026-11-17-subtitle-render-spike | [한국어 자막 포함 세로 영상 출력 확인](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-subtitle-render-spike) | 출력 1단계 완료·기본 334개/통합 64개 통과 | 이번 게시본 포함 |
-| 2026-11-17-prompt-result-records | [프롬프트·결과 기록을 하네스 완료 절차에 연결](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-prompt-result-records) | 로컬 문서 반영·검증 결과는 기록 참조 | 이번 게시본 포함 |
+| 2026-11-17-recommendation-manual-review | [추천 평가 웹 연결과 Groq 접근 거부 진단](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-recommendation-manual-review) | 웹 저장 검사·오류 분류 수정, 실제 추천은 접근 거부로 미완료 | 게시됨 |
+| 2026-11-17-auth-data-plan | [Google 로그인과 사용자 데이터 관리 구현](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-auth-data-plan) | 로컬 구현·격리 환경의 실계정 로그인·로그아웃 확인 | 게시됨 |
+| 2026-11-17-verification-layout | [검증 화면 레이아웃과 전체화면 수정](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-verification-layout) | 로컬 수정·검증 완료 | 게시됨 |
+| 2026-11-17-subtitle-render-spike | [한국어 자막 포함 세로 영상 출력 확인](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-subtitle-render-spike) | 출력 1단계 완료·기본 334개/통합 64개 통과 | 게시됨 |
+| 2026-11-17-prompt-result-records | [프롬프트·결과 기록을 하네스 완료 절차에 연결](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-prompt-result-records) | 로컬 문서 반영·검증 결과는 기록 참조 | 게시됨 |
 
 [새 기록 양식](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-template)

@@ -1,6 +1,7 @@
 # 구현 현황과 검증 기록
 
-> 게시 원본: [코드 커밋 94f2474](https://github.com/Juhye0k/short-form/commit/94f2474a5b971296e0890fe8ecc5d594750fee64) · `feat/integrate-transcript-quality` · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44034513345)의 checks·integration이 통과했습니다. 본문의 미게시·로컬 상태는 각 기록 작성 당시 이력이며 이 페이지는 해당 커밋의 게시본입니다. 실제 계정 검증·운영 배포와 구분합니다.
+> 게시 원본: [코드 커밋 9f2762e](https://github.com/Juhye0k/short-form/commit/9f2762e81472e4a18ad744e1cd3654547b6419fd) · main · 2026-11-17. [해당 커밋 CI](https://github.com/Juhye0k/short-form/actions/runs/44105330718)의 checks·integration 통과. 실계정 로그인 검증은 격리 로컬 환경의 테스트 계정 1개이며 운영 배포는 별도다. 본문의 미게시 표기는 해당 기록 작성 당시 이력이다.
+
 
 > 게시 이력: 이전 원본 `0167efd`의 PR #5와 세로 출력 샘플 PR #6은 main에 병합됐다. 이번 통합 변경은 `feat/integrate-transcript-quality` 브랜치 게시 대상이며 운영 배포·실제 Google 로그인 검증과 구분한다.
 
@@ -13,7 +14,7 @@
 2026-11-17 게시 준비: 승인된 전사 복구·숏츠 표시/검증 화면·추천 평가·Google 인증·7일 자료 관리·하네스 기록을 통합했다. 아래의 로컬 미게시 문구와 검사 수치는 각 작업 당시 이력이며 현재 게시 검증 결과는 별도 기록한다.
 
 자막 포함 세로 출력 1단계: [고정 합성 샘플 CLI](https://github.com/Juhye0k/short-form/wiki/05-development-portrait-subtitle-sample)를 추가했다. 한국어 자막을 입힌 10초·720×1280 MP4·클립 기준 SRT·미리보기를 생성한다. 최신 main에서 이번 작업만 분리한 브랜치의 기본 **281개**·Linux 출력 **28개**·실제 인프라 통합 **58개**가 통과했다. 편집 UI·비동기 최종 출력·실제 발화 정렬은 후속이다. 기존 혼합 작업 폴더의 검증 이력은 [작업 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-subtitle-render-spike)에서 구분한다. GitHub Wiki 게시 전이다.
-AUTH-DATA-001 로컬 구현: Google 로그인·테스트 계정 승인·서버 세션, 업무 API·파일·SNS 소유권 검사, 새 자료 7일 만료·삭제·탈퇴를 추가했다. 기존 자료는 보존하고 자동 귀속하지 않는다. 실제 Google 계정 로그인·기존 DB 전환·운영 배포는 미실행이다. [설정·정리·제한](https://github.com/Juhye0k/short-form/wiki/05-development-user-auth-data)과 [작업 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-auth-data-plan)을 따른다.
+AUTH-DATA-001 로컬 구현·실계정 로그인 확인: Google 로그인·테스트 계정 승인·서버 세션, 업무 API·파일·SNS 소유권 검사, 새 자료 7일 만료·삭제·탈퇴를 추가했다. 커밋 `94f2474`의 인증 코드와 분리된 8002 API·DB에서 실제 테스트 계정 1개의 Google 인증·pending 등록·승인 후 내 자료 접근·새로고침 시 세션 유지·로그아웃 후 세션 제거와 접근 차단을 확인했다. 기존 자료는 보존하고 자동 귀속하지 않으며 기존 8000 DB 전환·운영 배포·실제 자료 삭제는 미실행이다. [설정·정리·제한](https://github.com/Juhye0k/short-form/wiki/05-development-user-auth-data)과 [작업 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-auth-data-plan)을 따른다.
 
 자막 편집·최종 출력의 첫 기술 확인(2026-11-17): [합성 샘플 CLI](https://github.com/Juhye0k/short-form/wiki/05-development-portrait-subtitle-sample)를 추가했다. Windows·Linux production 이미지에서 한글 1~2줄을 입힌 10.0초·720×1280 MP4와 클립 기준 SRT·미리보기·검사 보고서를 생성했다. 기본 **334개**, Linux 출력 회귀 **28개**, 실제 PostgreSQL·Redis·Celery·FFmpeg·Chromium 통합 **64개**와 검증 중 갱신된 브라우저 검사 **1개**가 통과했다. 한글 모양·줄바꿈은 PNG로 별도 확인했다. 입력은 고정 합성 영상과 시험음이며 실제 발화 정렬·가독성 평가는 아니다. 편집 저장·UI·비동기 최종 출력·SNS 연결은 후속이다. [작업 기록과 소스 범위](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-subtitle-render-spike). 커밋·푸시·Wiki 게시 전이다.
 
@@ -49,12 +50,12 @@ VIDEO-002의 CLI·비동기 API는 [PR #1](https://github.com/Juhye0k/short-form
 
 | 항목 | 상태 | 근거 |
 |---|---|---|
-| FastAPI 생존·준비 점검 | 구현 | [main.py](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/main.py) |
-| DB 연결·migration 환경 | 구현 | [db.py](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/db.py), [migrations](https://github.com/Juhye0k/short-form/tree/94f2474a5b971296e0890fe8ecc5d594750fee64/migrations) |
-| Redis·Celery 진단 | 구현 | [worker.py](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/worker.py) |
-| Compose·CI·검사 | 구현 | [compose.yaml](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/compose.yaml), [CI](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/.github/workflows/ci.yml) |
+| FastAPI 생존·준비 점검 | 구현 | [main.py](https://github.com/Juhye0k/short-form/blob/9f2762e81472e4a18ad744e1cd3654547b6419fd/app/main.py) |
+| DB 연결·migration 환경 | 구현 | [db.py](https://github.com/Juhye0k/short-form/blob/9f2762e81472e4a18ad744e1cd3654547b6419fd/app/db.py), [migrations](https://github.com/Juhye0k/short-form/tree/9f2762e81472e4a18ad744e1cd3654547b6419fd/migrations) |
+| Redis·Celery 진단 | 구현 | [worker.py](https://github.com/Juhye0k/short-form/blob/9f2762e81472e4a18ad744e1cd3654547b6419fd/app/worker.py) |
+| Compose·CI·검사 | 구현 | [compose.yaml](https://github.com/Juhye0k/short-form/blob/9f2762e81472e4a18ad744e1cd3654547b6419fd/compose.yaml), [CI](https://github.com/Juhye0k/short-form/blob/9f2762e81472e4a18ad744e1cd3654547b6419fd/.github/workflows/ci.yml) |
 | 업무 테이블·API | 로컬 구현 | video_jobs, 접수·조회·다운로드 API |
-| 링크 입력·10초 추출 CLI | 로컬 구현 | [실행·계약](https://github.com/Juhye0k/short-form/wiki/05-development-video-extraction), [서비스](https://github.com/Juhye0k/short-form/blob/94f2474a5b971296e0890fe8ecc5d594750fee64/app/services/video.py) |
+| 링크 입력·10초 추출 CLI | 로컬 구현 | [실행·계약](https://github.com/Juhye0k/short-form/wiki/05-development-video-extraction), [서비스](https://github.com/Juhye0k/short-form/blob/9f2762e81472e4a18ad744e1cd3654547b6419fd/app/services/video.py) |
 | 링크 입력·업무 워커 연결 | 로컬 구현 | 기존 영상 서비스를 Celery에 연결; 웹 업로드 미구현 |
 | 전사 기반 AI 추천·선택 추출 | 구현·로컬 검증 완료 | VIDEO-004, 제공자 대역 통합 검사 / 실제 모델 품질 미평가 |
 | 다운로드 API / 웹 화면 / 자막 편집 | API·추출 화면 구현 / 자막 편집 미구현 | VIDEO-003은 지정 구간 추출 흐름 |
