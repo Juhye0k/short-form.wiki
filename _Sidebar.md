@@ -40,6 +40,7 @@
 - [전사 품질 평가와 정답 입력](https://github.com/Juhye0k/short-form/wiki/05-development-transcript-quality-evaluation)
 - [전사 자동 검수와 사람 판정](https://github.com/Juhye0k/short-form/wiki/05-development-transcript-review)
 - [구간별 단어 정렬 복구와 경계 실험](https://github.com/Juhye0k/short-form/wiki/05-development-word-alignment-recovery)
+- [원본 자막을 이용한 자동 비교 루프](https://github.com/Juhye0k/short-form/wiki/05-development-source-caption-evaluation)
 
 </details>
 
@@ -112,6 +113,7 @@
 - [기능 통합 PR과 main 반영 확인](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-release-integration)
 - [최신 코드를 실행하는 독립 개발 환경](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-runtime-release)
 - [위키를 처음 읽는 개발자도 따라갈 수 있도록 정리](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-wiki-readability)
+- [원본 화면 자막을 이용한 자동 평가](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-source-caption-loop)
 
 </details>
 

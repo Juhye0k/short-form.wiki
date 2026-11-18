@@ -33,6 +33,7 @@
 | 단어 시각이 부족한 구간 다루기 | [단어 정렬 복구](https://github.com/Juhye0k/short-form/wiki/05-development-word-alignment-recovery) |
 | 의심 전사와 원음 확인 | [전사 검수](https://github.com/Juhye0k/short-form/wiki/05-development-transcript-review) |
 | 정답 전사로 인식 정확도 측정 | [전사 품질 평가](https://github.com/Juhye0k/short-form/wiki/05-development-transcript-quality-evaluation) |
+| 원본 화면 자막과 비교하고 시간·문구 초안 만들기 | [원본 자막 평가 루프](https://github.com/Juhye0k/short-form/wiki/05-development-source-caption-evaluation) |
 | 추천 후보의 사용 가능성 평가 | [기준선 측정](https://github.com/Juhye0k/short-form/wiki/05-development-recommendation-quality-baseline)·[피드백과 반복 개선](https://github.com/Juhye0k/short-form/wiki/05-development-recommendation-improvement-loop) |
 
 ## 계정·자료·게시
