@@ -119,6 +119,8 @@
 - [원본 화면을 보존하는 세로 출력](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-flow-output-layout)
 - [원음 확인부터 최종 다운로드까지](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-final-output-e2e)
 - [편집 완료본의 YouTube 게시 검증](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-sns-final-output-validation)
+- [ 기존 실행 환경 복구](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-flow-runtime)
+- [중단된 실행 환경과 실제 검증 재개](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-19-flow-resume)
 
 </details>
 
