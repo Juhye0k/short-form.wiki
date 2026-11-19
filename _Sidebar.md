@@ -115,6 +115,10 @@
 - [위키를 처음 읽는 개발자도 따라갈 수 있도록 정리](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-wiki-readability)
 - [원본 화면 자막을 이용한 자동 평가](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-source-caption-loop)
 - [화면 관측과 단어 시작 시각을 이용한 표시 정렬](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-caption-alignment)
+- [화면 정렬 자막을 웹 편집기에 연결](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-flow-caption-web)
+- [원본 화면을 보존하는 세로 출력](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-flow-output-layout)
+- [원음 확인부터 최종 다운로드까지](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-final-output-e2e)
+- [편집 완료본의 YouTube 게시 검증](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-sns-final-output-validation)
 
 </details>
 
