@@ -2,8 +2,6 @@
 
 > Google 로그인으로 사용자를 식별하고 영상·출력을 계정별로 보호합니다. 설정과 테스트 사용자 승인, 새 자료 7일 보관, 삭제·탈퇴 및 사용 중 자료 처리 방법을 안내합니다.
 
-[위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [개발 목차](https://github.com/Juhye0k/short-form/wiki/05-development)
-
 
 ## Google 로그인과 서버 세션
 
@@ -34,7 +32,7 @@ Google 신원 확인과 앱의 사용자 승인은 별도입니다. 이 로그�
 
 ## 동작과 설정
 
-로그인·운영자 승인·서버 세션, 사용자 소유권 검사, 내 자료 목록·삭제·탈퇴, 새 자료의 7일 만료를 추가했다. 로그인용 토큰 검증에 `google-auth[requests]`를 추가했으며 자체 JWT 서명 검증기를 만들지 않는다. YouTube 연결 설정과 분리한다. [설계와 변경 배경](https://github.com/Juhye0k/short-form/wiki/03-architecture-user-auth-data-management)을 함께 읽는다.
+로그인·운영자 승인·서버 세션, 사용자 소유권 검사, 내 자료 목록·삭제·탈퇴, 새 자료의 7일 만료를 추가했다. 로그인용 토큰 검증에 `google-auth[requests]`를 추가했으며 자체 JWT 서명 검증기를 만들지 않는다. YouTube 연결 설정과 분리한다. [설계와 변경 배경](https://github.com/Juhye0k/short-form/blob/main/wiki/03-architecture/user-auth-data-management.md)을 함께 읽는다.
 
 로컬 호환성을 위해 `ENABLE_AUTH` 기본값은 false다. 인증 모드를 켜면 기존 소유자 없는 자료는 조회·재사용할 수 없고, 기존 SNS 연결도 다시 연결한다. 기존 자료를 자동 이전하거나 삭제하지 않는다. development/test 외 환경에서 인증이 꺼져 있거나 HTTPS Origin이 아니면 요청을 거부한다.
 
@@ -79,7 +77,7 @@ Compose에서는 인증 설정 후 `auth` 프로필의 cleanup 프로세스를 �
 
 요청·다운로드·워커는 resource_uses를 남기고 정상 종료 시 제거한다. 사용 중에는 삭제를 거부/보류한다. 첫 버전은 안전을 위해 같은 사용자의 다른 요청이 진행 중이어도 정리를 보류한다. 로그아웃은 접수한 작업을 취소하지 않는다.
 
-프로세스가 강제 종료되면 사용 기록이 남을 수 있다. 시간 경과만으로 제거하지 않는다. 운영자가 해당 API/워커·하위 프로세스 종료와 SNS 전송 상태를 확인한 뒤 해당 사용자·자원·기록 ID만 대상으로 DB 기록을 정리한다. running·unknown 작업의 수동 처리는 [기존 실행 중단 절차](https://github.com/Juhye0k/short-form/wiki/05-development-async-video-jobs)를 따른다. queued 작업의 만료 또는 탈퇴는 외부 호출 없이 실패 상태로 종결한다. 자동 복구나 외부 게시 취소를 보장하지 않는다.
+프로세스가 강제 종료되면 사용 기록이 남을 수 있다. 시간 경과만으로 제거하지 않는다. 운영자가 해당 API/워커·하위 프로세스 종료와 SNS 전송 상태를 확인한 뒤 해당 사용자·자원·기록 ID만 대상으로 DB 기록을 정리한다. running·unknown 작업의 수동 처리는 [기존 실행 중단 절차](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/async-video-jobs.md)를 따른다. queued 작업의 만료 또는 탈퇴는 외부 호출 없이 실패 상태로 종결한다. 자동 복구나 외부 게시 취소를 보장하지 않는다.
 
 삭제 정리는 파일부터 지운 뒤 DB 민감 내용을 제거한다. 중간 실패 시 재실행할 수 있고 DB에는 실패 상태를 남긴다. 완료 이력은 30일 후 정리하며, 자료에는 내용 없는 내부 ID·소유권·삭제 표식이 남는다. 운영 백업과 복구 시 삭제 반영은 별도 배포 전 검증 사항이다.
 
@@ -89,7 +87,7 @@ Compose에서는 인증 설정 후 `auth` 프로필의 cleanup 프로세스를 �
 
 2026-11-17에는 커밋 `94f2474`의 인증 코드를 고정한 별도 로컬 API·DB·Redis에서 실제 Google 테스트 계정 1개의 로그인을 확인했다. 로그인 전용 웹 클라이언트와 `http://localhost:8002/auth/google/callback`을 등록하고, 계정 선택·동의 후 pending 등록, 운영자 승인 후 내 자료 접근, 새로고침 시 세션 유지, 로그아웃 후 서버 세션 제거와 보호 화면 접근 차단을 검증했다. API 접근 로그는 끄고 비밀값은 Git 제외 `.env`로만 주입했다. 기존 8000 개발 DB·자료·SNS 연결은 전환하지 않았다.
 
-기본 검사, 전용 DB 검사, 격리 Celery·Chromium 통합 결과와 미실행 항목은 [작업 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-auth-data-plan)에 남긴다. 운영 배포·HTTPS 운영 쿠키·기존 사용자 자료 삭제·다른 계정의 실제 로그인은 이번 실계정 검증에 포함하지 않는다.
+기본 검사, 전용 DB 검사, 격리 Celery·Chromium 통합 결과와 미실행 항목은 [작업 기록](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/harness/records/2026-11-17-auth-data-plan.md)에 남긴다. 운영 배포·HTTPS 운영 쿠키·기존 사용자 자료 삭제·다른 계정의 실제 로그인은 이번 실계정 검증에 포함하지 않는다.
 
 <details>
 <summary>작성 시점과 상태 이력</summary>

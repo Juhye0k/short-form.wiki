@@ -2,12 +2,10 @@
 
 > 시간 제한으로 부모 프로세스를 멈춰도 자식 도구가 계속 실행될 수 있습니다. 이 실패의 재현 조건, 프로세스 종료 방식의 수정과 검증 한계를 설명합니다.
 
-[위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [개선 기록 목차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-changes)
-
 
 ## 목적과 재현 조건
 
-관련 요구사항은 [VIDEO-001-R07](https://github.com/Juhye0k/short-form/wiki/05-development-harness-requirements-map)이다. 영상 작업이 시간 제한을 넘으면 부모와 자식 프로세스가 종료되어야 한다. 사용자 승인 범위는 링크 기반 10초 추출과 그 실패 검증이었다.
+관련 요구사항은 [VIDEO-001-R07](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/harness/requirements-map.md)이다. 영상 작업이 시간 제한을 넘으면 부모와 자식 프로세스가 종료되어야 한다. 사용자 승인 범위는 링크 기반 10초 추출과 그 실패 검증이었다.
 
 Windows 로컬 검사에서 부모 Python이 자식을 실행하도록 했다. 자식은 2초 후 임시 표식 파일을 만들고, 부모는 20초 기다린다. 실행 도구 제한을 0.5초로 두었는데도 표식 파일이 생성되어 자식이 살아 있음을 확인했다. 이 문제는 영상 도구가 중단된 것으로 보이면서 자원을 계속 사용할 수 있다는 의미다.
 

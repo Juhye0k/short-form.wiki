@@ -2,8 +2,6 @@
 
 > 작업 실행기를 직접 만드는 대신 Celery와 Redis로 영상 처리를 전달합니다. Redis Streams와의 차이, PostgreSQL에서 실행을 선점하는 이유, 자동 복구를 제공하지 않는 현재 한계를 설명합니다.
 
-[위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [카테고리 목차](https://github.com/Juhye0k/short-form/wiki/04-decisions)
-
 
 ## 결정과 판단 기준
 
@@ -40,7 +38,7 @@ RabbitMQ + Celery도 적합하다. 라우팅·전달 정책 요구가 커지면 
 - API 종료 시 pending, 워커/DB 장애 시 running, 메시지 유실 시 queued가 남을 수 있다. outbox·주기 감시·자동 재실행은 없다.
 - 발행 실패는 failed, 중단된 pending/running은 관리자가 실행 종료를 확인한 뒤 실패 처리한다. queued의 임의 실패 처리는 지원하지 않는다.
 
-[상태 모델](https://github.com/Juhye0k/short-form/wiki/03-architecture-data-and-jobs)과 [관리자 절차](https://github.com/Juhye0k/short-form/wiki/05-development-async-video-jobs)를 함께 따른다.
+[상태 모델](https://github.com/Juhye0k/short-form/blob/main/wiki/03-architecture/data-and-jobs.md)과 [관리자 절차](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/async-video-jobs.md)를 함께 따른다.
 
 ## 확장과 재검토 조건
 

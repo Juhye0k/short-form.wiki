@@ -5,8 +5,6 @@
 로컬 영상을 올리면 서버가 바이트를 받은 뒤 워커가 실제 영상인지 검사한다. 검증을 통과한 원본만 추출·전사·추천에 재사용하며, 업로드 완료와 처리 완료를 구분해 표시한다.
 
 
-[위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [개발 목차](https://github.com/Juhye0k/short-form/wiki/05-development)
-
 ## 전송과 검증이 나뉘는 과정
 
 ```mermaid
@@ -72,7 +70,7 @@ worker는 수신 파일 크기·해시·형식·20분 제한을 확인한 뒤 �
 
 단위 검사: 크기·해시 불일치·20분 초과 시 원본 미공개와 보존. 실제 DB 검사: 64KiB 초과 스트리밍·청크 크기 제한·중복·타인 접근. 실제 Chromium·Celery·FFmpeg: 파일 선택→전송→검증→새로고침 무재전송→10초 추출→저장 원본 전사 재사용.
 
-입력은 생성한 합성 영상이며 실제 AI·SNS를 호출하지 않는다. 사용자별 총 저장량·일별 한도, 최대 크기 실제 부하, 재개 업로드·객체 저장소는 후속 범위다. 검사 결과와 제한은 [작업 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-local-video-upload)을 따른다.
+입력은 생성한 합성 영상이며 실제 AI·SNS를 호출하지 않는다. 사용자별 총 저장량·일별 한도, 최대 크기 실제 부하, 재개 업로드·객체 저장소는 후속 범위다. 검사 결과와 제한은 [작업 기록](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/harness/records/2026-11-17-local-video-upload.md)을 따른다.
 
 <details>
 <summary>작성 시점과 상태 이력</summary>

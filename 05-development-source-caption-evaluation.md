@@ -2,7 +2,6 @@
 
 > 원본 화면에 자막이 있는 영상은 문구와 표시 시각을 자동 비교할 수 있다. 이 루프는 원본·편집본을 고정하고 OCR 또는 기존 자막 파일로 초안을 만든 뒤, 같은 화면 자막 기준선과 표시 규칙으로 비교한다. 더 나쁜 초안은 채택하지 않으며 사람의 원음 확인 상태를 대신 변경하지 않는다.
 
-[위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [개발 목차](https://github.com/Juhye0k/short-form/wiki/05-development)
 
 ## 해결하는 문제
 
@@ -90,9 +89,13 @@ uv run python -m scripts.evaluate_source_captions --ocr .artifacts/caption-eval/
 
 이때 `--caption-provenance <JSON>`도 필수다. 취득 시 확인한 `source_video_id`·`acquired_video_id`, 독립 검증한 `source_sha256`, 내려받은 파일의 `caption_sha256`, 실제 원본의 `duration_ms`를 기록한다. 스냅샷·파일과 맞지 않으면 평가하지 않는다. 이는 취득 기록의 일관성 검사이며 운영자가 잘못된 출처를 기입하는 것까지 증명하는 인증서는 아니다. 다음 단어 시각이 없는 마지막 단어가 후보 안에 있으면 미해결로 거절한다.
 
-`--align-to-ocr`는 원본 해시를 먼저 확인한 뒤, 후보 근처의 짝수 OCR 프레임으로 화면 자막이 바뀌는 곳을 찾는다. 전후 두 프레임씩 문구가 이어지고 양쪽 문구 사이에 큰 차이가 있을 때만 경계로 사용한다. 경계에서 프레임 한 칸 이내의 가장 가까운 단어 시작을 찾고, 그곳을 넘는 분할에 비용을 더한다. 한 줄 유지와 표시 길이의 비용도 함께 비교하므로 경계를 넘는 분할이 더 적합할 때도 있다. 단어 문구와 개별 시작 시각은 그대로 사용하며 OCR 문구·평가 기준선은 초안에 넣지 않는다. 홀수 프레임은 기존 교차 확인에 쓴다. [표시 정렬 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-caption-alignment).
+`--align-to-ocr`는 원본 해시를 먼저 확인한 뒤, 후보 근처의 짝수 OCR 프레임으로 화면 자막이 바뀌는 곳을 찾는다. 전후 두 프레임씩 문구가 이어지고 양쪽 문구 사이에 큰 차이가 있을 때만 경계로 사용한다. 경계에서 프레임 한 칸 이내의 가장 가까운 단어 시작을 찾고, 그곳을 넘는 분할에 비용을 더한다. 한 줄 유지와 표시 길이의 비용도 함께 비교하므로 경계를 넘는 분할이 더 적합할 때도 있다. 단어 문구와 개별 시작 시각은 그대로 사용하며 OCR 문구·평가 기준선은 초안에 넣지 않는다. 홀수 프레임은 기존 교차 확인에 쓴다. [표시 정렬 기록](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/harness/records/2026-11-18-caption-alignment.md).
 
 Tesseract는 Windows 전처리 보고서의 `crop_directory`를 `--frames`로 받는다. 각 `crop_name`·`crop_sha256`으로 이미지와 판독의 연결을 확인한다. 새 Windows OCR 실행은 시도마다 별도 이미지 디렉터리를 만들므로 실패 결과를 지우지 않고 다른 출력 이름으로 다시 실행할 수 있다.
+
+## 같은 영상에서 두 점수가 반대로 움직인 사례
+
+29개 자막 초안에서 전체 문구 차이는 15.4%에서 6.3%로 줄었지만 시간 구간별 차이는 34.6%에서 39.4%로 늘었습니다. 문장이 맞아도 엉뚱한 시간에 보이면 시청자는 틀린 자막을 봅니다. 이후 원본 화면의 전환 부근에서 저장된 단어 시작 시각을 찾아 34개로 나눴습니다. 같은 18구간·208글자에서 전체와 구간별 차이는 모두 7글자였습니다. 이 기준은 화면에 보이는 문구이며 사람이 원음을 듣고 만든 정답 전사는 별도로 필요합니다. [최초 실험](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/harness/records/2026-11-18-source-caption-loop.md) · [후속 경계 검사](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/harness/records/2026-11-18-caption-alignment.md)
 
 ## 평가를 읽는 방법
 
@@ -105,4 +108,4 @@ Tesseract는 Windows 전처리 보고서의 `crop_directory`를 `--frames`로 �
 | 표시 규칙 | 길이·글자·어절·읽기 속도·겹침. 내용 정확도와 별도 검사 |
 | 채택 판단 | 기준 부재·전체 문구 미개선·구간별 정렬 악화·표시 규칙 위반이면 기존본 유지. 개선돼도 미확정 초안만 허용 |
 
-최초 실행의 데이터·수치·실패와 수정은 [원본 자막 기반 실험 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-source-caption-loop)에 있다. 일반 CI는 합성 데이터로 판단 규칙만 검사하고 YouTube·OCR 모델을 호출하지 않는다.
+최초 실행의 데이터·수치·실패와 수정은 [원본 자막 기반 실험 기록](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/harness/records/2026-11-18-source-caption-loop.md)에 있다. 일반 CI는 합성 데이터로 판단 규칙만 검사하고 YouTube·OCR 모델을 호출하지 않는다.

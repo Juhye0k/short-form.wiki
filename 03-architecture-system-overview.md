@@ -2,19 +2,28 @@
 
 > 웹에서 영상의 5초 지점부터 10초를 잘라 달라고 요청하면 브라우저에는 먼저 작업 번호가 돌아옵니다. 그 시점에 페이지를 닫아도 영상 처리는 워커에서 계속됩니다. 다시 열었을 때 어느 파일을 내려받을 수 있는지는 PostgreSQL에 저장한 작업 상태로 판단합니다.
 
-[위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [설계 목차](https://github.com/Juhye0k/short-form/wiki/03-architecture) · [현재 구성도 PNG](https://github.com/Juhye0k/short-form/blob/main/docs/architecture.png) · [SVG](https://github.com/Juhye0k/short-form/blob/main/docs/architecture.svg)
+
+![영상 요청을 처리하는 API, 대기열, 워커와 저장소](https://raw.githubusercontent.com/Juhye0k/short-form/main/docs/architecture.png)
+
+[확대 가능한 구성도](https://github.com/Juhye0k/short-form/blob/main/docs/architecture.svg)
 
 ## 10초 추출 요청은 어디를 거치나
 
 1. **접수.** FastAPI가 `POST /jobs/video-extractions` 요청의 입력을 검사하고 작업을 DB에 저장합니다. Redis에 작업 번호를 전달하면 상태를 대기 중(`queued`)으로 기록하고 HTTP 202와 작업 번호를 돌려줍니다. 브라우저는 이 번호로 진행 상태를 조회합니다.
 2. **실행.** Celery는 대기열에서 작업을 받아 실행하는 도구입니다. 영상 워커는 받은 번호로 DB 행을 잠그고, 대기 중인 작업을 실행 중(`running`)으로 바꾼 뒤 잠금을 풉니다. 같은 메시지가 두 번 도착해도 이 전환에 성공한 워커만 FFmpeg로 영상을 자릅니다.
-3. **다운로드.** 워커는 결과 파일을 검사하고 작업이 여전히 실행 중일 때 성공을 기록합니다. 파일을 썼더라도 DB에 성공을 기록하기 전에 워커가 종료되면 다운로드할 수 없습니다. 실행 중 상태가 남을 수 있어 운영자가 작업 번호로 중단 여부를 확인합니다. 자동 감시와 자동 재시도는 후속 과제입니다. [상태 전이와 실패 조건](https://github.com/Juhye0k/short-form/wiki/03-architecture-data-and-jobs) · [중단 작업 확인 절차](https://github.com/Juhye0k/short-form/wiki/05-development-async-video-jobs)
+3. **다운로드.** 워커는 결과 파일을 검사하고 작업이 여전히 실행 중일 때 성공을 기록합니다. 파일을 썼더라도 DB에 성공을 기록하기 전에 워커가 종료되면 다운로드할 수 없습니다. 실행 중 상태가 남을 수 있어 운영자가 작업 번호로 중단 여부를 확인합니다. 자동 감시와 자동 재시도는 후속 과제입니다. [상태 전이와 실패 조건](https://github.com/Juhye0k/short-form/blob/main/wiki/03-architecture/data-and-jobs.md) · [중단 작업 확인 절차](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/async-video-jobs.md)
+
+## 접수 응답이 오기 전에 연결이 끊기면
+
+분석 화면은 보내기 전에 요청 번호를 저장합니다. 브라우저를 다시 열면 `GET /analysis-requests/{request_id}`로 그 번호의 접수 기록을 찾습니다. 같은 사용자가 같은 입력으로 다시 요청하면 기존 분석 번호를 돌려주고, 같은 번호에 다른 입력을 넣으면 409로 거절합니다. 접수 기록의 조회 기한은 7일입니다. 일반 10초 추출에는 이 요청 번호 계약이 없으므로 두 POST의 복구 방법이 다릅니다. [API 계약](https://github.com/Juhye0k/short-form/wiki/03-architecture-api-contract)
+
+워커가 이미 메시지를 받아 처리하던 중 중단되면 DB에 실행 중 상태가 남을 수 있습니다. 먼저 실제 실행 중단을 확인한 뒤 수동 처리합니다. 대기 중인 작업을 오래됐다는 이유로 다시 발행하면 안 됩니다. [장애 대응](https://github.com/Juhye0k/short-form/wiki/06-operations-runbook)
 
 ## 추천 후보의 자막 한 줄을 고치면
 
 분석 워커는 한국어 음성을 전사하고, 추천 모델이 제안한 구간을 저장된 전사와 대조합니다. 서버는 점수를 계산하고 겹치는 후보를 정리합니다. 사용자가 후보 하나의 자막을 고치면 원본 전사를 보존하고 후보에 새 편집 버전을 저장합니다. 그래서 어느 시점의 문구와 시간을 영상에 넣었는지 다시 확인할 수 있습니다.
 
-원음을 확인한 편집 버전으로 출력을 요청하면 영상 워커가 그 버전의 세로 MP4와 SRT를 만듭니다. 같은 버전과 출력 조건을 다시 요청하면 기존 출력 작업을 돌려줍니다. 이전 작업이 실패했다면 같은 요청을 보내도 실패 상태가 유지됩니다. 이후 문구를 고치면 화면은 이전 결과를 숨깁니다. YouTube 전송을 활성화한 환경에서는 사용자가 계정·파일·제목·공개 범위를 확인한 뒤 SNS 전용 워커가 해당 파일을 전송합니다. [편집부터 전송까지의 실제 요청 흐름](https://github.com/Juhye0k/short-form/wiki/03-architecture-runtime-flows) · [제작실 사용 흐름](https://github.com/Juhye0k/short-form/wiki/05-development-complete-flow)
+원음을 확인한 편집 버전으로 출력을 요청하면 영상 워커가 그 버전의 세로 MP4와 SRT를 만듭니다. 같은 버전과 출력 조건을 다시 요청하면 기존 출력 작업을 돌려줍니다. 이전 작업이 실패했다면 같은 요청을 보내도 실패 상태가 유지됩니다. 이후 문구를 고치면 화면은 이전 결과를 숨깁니다. YouTube 전송을 활성화한 환경에서는 사용자가 계정·파일·제목·공개 범위를 확인한 뒤 SNS 전용 워커가 해당 파일을 전송합니다. [편집부터 전송까지의 실제 요청 흐름](https://github.com/Juhye0k/short-form/blob/main/wiki/03-architecture/runtime-flows.md) · [제작실 사용 흐름](https://github.com/Juhye0k/short-form/wiki/05-development-complete-flow)
 
 ## 어떤 데이터가 어디에 남나
 
@@ -30,14 +39,14 @@
 
 | 궁금한 점 | 시작할 위치 |
 |---|---|
-| 어떤 URL이 요청을 받나? | [앱 진입점](https://github.com/Juhye0k/short-form/blob/main/app/main.py)에서 [추출 API](https://github.com/Juhye0k/short-form/blob/main/app/api/jobs.py)와 [편집·출력 API](https://github.com/Juhye0k/short-form/blob/main/app/api/editor.py)를 찾습니다. 화면 동작은 [웹 UI](https://github.com/Juhye0k/short-form/blob/main/app/static)에 있습니다. |
+| 어떤 URL이 요청을 받나? | [앱 진입점](https://github.com/Juhye0k/short-form/blob/main/app/main.py)에서 [추출 API](https://github.com/Juhye0k/short-form/blob/main/app/api/jobs.py)와 [편집·출력 API](https://github.com/Juhye0k/short-form/blob/main/app/api/editor.py)를 찾습니다. 화면 동작은 [웹 UI](https://github.com/Juhye0k/short-form/tree/main/app/static)에 있습니다. |
 | 누가 작업 순서를 정하고 중복 실행을 막나? | [추출 서비스](https://github.com/Juhye0k/short-form/blob/main/app/services/jobs.py)의 접수·실행 함수에서 [DB 저장과 조건부 상태 변경](https://github.com/Juhye0k/short-form/blob/main/app/adapters/job_repository.py)을 따라갑니다. |
 | 자막 규칙과 실제 파일 생성은 어디서 만나나? | [자막 편집 규칙](https://github.com/Juhye0k/short-form/blob/main/app/domain/caption_edit.py), [최종 출력 서비스](https://github.com/Juhye0k/short-form/blob/main/app/services/final_export.py), [세로 영상 도구 연결부](https://github.com/Juhye0k/short-form/blob/main/app/adapters/portrait.py)를 읽습니다. |
-| 프로세스와 데이터는 어떻게 연결되나? | API와 워커는 코드를 공유하고 별도 프로세스로 뜹니다. [워커 진입점](https://github.com/Juhye0k/short-form/blob/main/app/worker.py), [Compose 구성](https://github.com/Juhye0k/short-form/blob/main/compose.yaml), [DB 모델](https://github.com/Juhye0k/short-form/blob/main/app/models.py), [스키마 변경 이력](https://github.com/Juhye0k/short-form/blob/main/migrations)에서 확인할 수 있습니다. |
-| 동작을 무엇으로 검사하나? | [검사 코드](https://github.com/Juhye0k/short-form/blob/main/tests), [기본 검사 진입점](https://github.com/Juhye0k/short-form/blob/main/scripts/verify.py), [CI 설정](https://github.com/Juhye0k/short-form/blob/main/.github/workflows)을 봅니다. |
+| 프로세스와 데이터는 어떻게 연결되나? | API와 워커는 코드를 공유하고 별도 프로세스로 뜹니다. [워커 진입점](https://github.com/Juhye0k/short-form/blob/main/app/worker.py), [Compose 구성](https://github.com/Juhye0k/short-form/blob/main/compose.yaml), [DB 모델](https://github.com/Juhye0k/short-form/blob/main/app/models.py), [스키마 변경 이력](https://github.com/Juhye0k/short-form/tree/main/migrations)에서 확인할 수 있습니다. |
+| 동작을 무엇으로 검사하나? | [검사 코드](https://github.com/Juhye0k/short-form/tree/main/tests), [기본 검사 진입점](https://github.com/Juhye0k/short-form/blob/main/scripts/verify.py), [CI 설정](https://github.com/Juhye0k/short-form/tree/main/.github/workflows)을 봅니다. |
 
 ## 현재 로컬 구성에서 운영으로 가려면
 
 현재 개발용 Compose는 한 호스트에서 API와 워커가 같은 파일 볼륨을 사용합니다. 준비 상태 API는 PostgreSQL과 Redis의 연결을 확인합니다. 워커가 실제로 메시지를 받아 파일을 만드는 과정은 별도 통합 검사에서 확인합니다. [검증 절차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-verification)
 
-사용자가 늘면 먼저 API 응답 시간과 큐별 대기 시간을 따로 측정해야 합니다. 인코딩 대기가 길다면 영상 워커 증설을 검토할 수 있습니다. 여러 호스트에 나누려면 다른 호스트의 워커도 같은 원본과 결과를 읽을 수 있도록 객체 저장소 등 공유 방식을 먼저 정해야 합니다. GPU 도입은 분석 병목을 확인한 뒤의 선택이며, 운영 배포·백업·모니터링도 남아 있습니다. [기술 선택 근거](https://github.com/Juhye0k/short-form/wiki/04-decisions) · [운영 준비와 비용](https://github.com/Juhye0k/short-form/wiki/06-operations-deployment-and-cost) · [구현 현황](https://github.com/Juhye0k/short-form/wiki/07-governance-status)
+사용자가 늘면 먼저 API 응답 시간과 큐별 대기 시간을 따로 측정해야 합니다. 인코딩 대기가 길다면 영상 워커 증설을 검토할 수 있습니다. 여러 호스트에 나누려면 다른 호스트의 워커도 같은 원본과 결과를 읽을 수 있도록 객체 저장소 등 공유 방식을 먼저 정해야 합니다. GPU 도입은 분석 병목을 확인한 뒤의 선택이며, 운영 배포·백업·모니터링도 남아 있습니다. [기술 선택 근거](https://github.com/Juhye0k/short-form/wiki/03-architecture-system-overview) · [운영 준비와 비용](https://github.com/Juhye0k/short-form/blob/main/wiki/06-operations/deployment-and-cost.md) · [구현 현황](https://github.com/Juhye0k/short-form/wiki/07-governance-status)

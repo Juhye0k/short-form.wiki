@@ -5,15 +5,13 @@
 먼저 개발 환경을 실행하고 상태 API를 확인한 뒤, 실제 워커 통합 검사로 연결을 확인한다. 아래 절차를 마치면 시스템을 켜고 끄는 방법과 기능 수정 전 읽을 문서를 알 수 있다.
 
 
-[위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [카테고리 목차](https://github.com/Juhye0k/short-form/wiki/05-development)
-
 ## 첫날 읽을 순서
 
 1. [문제 정의](https://github.com/Juhye0k/short-form/wiki/01-product-problem-definition): 무엇을 해결하는가?
 2. [현황](https://github.com/Juhye0k/short-form/wiki/07-governance-status): 현재 어디까지 구현했는가?
 3. [시스템 구조](https://github.com/Juhye0k/short-form/wiki/03-architecture-system-overview): 어떤 프로세스가 무엇을 맡는가?
-4. [실행 흐름](https://github.com/Juhye0k/short-form/wiki/03-architecture-runtime-flows): 요청은 어디로 이동하는가?
-5. 아래 실행 절차를 수행하고 [하네스](https://github.com/Juhye0k/short-form/wiki/05-development-harness-workflow)를 읽는다.
+4. [실행 흐름](https://github.com/Juhye0k/short-form/blob/main/wiki/03-architecture/runtime-flows.md): 요청은 어디로 이동하는가?
+5. 아래 실행 절차를 수행하고 [하네스](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/harness/workflow.md)를 읽는다.
 
 ## 준비 사항
 

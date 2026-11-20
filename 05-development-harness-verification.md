@@ -5,7 +5,18 @@
 코드를 바꾼 뒤 기본 검사로 오류를 확인하고, DB·큐·영상 흐름을 바꿨다면 실제 인프라와 브라우저까지 검사한다. 검사 통과와 실제 추천·자막 품질은 별도로 판단한다.
 
 
-[위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [하네스 목차](https://github.com/Juhye0k/short-form/wiki/05-development-harness)
+## 어떤 실패를 어느 검사에서 발견했나
+
+| 실제 증상 | 다시 잡는 방법 |
+|---|---|
+| 자막을 그리는 명령은 성공했지만 원본 대사와 편집 대사가 동시에 보였다. | 구간 안팎의 영상 프레임과 같은 작업의 자막 파일을 따로 대조한다. [969프레임과 자막 34개의 실제 검증](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-final-output-e2e) |
+| 휴대전화 폭 검사를 통과한 검수 화면에서 데스크톱 카드가 겹쳤다. | 네 가지 화면 폭에서 카드의 실제 위치·가로 넘침·사용 너비를 재고 전체화면 진입과 복귀를 확인한다. [브라우저 재현 기록](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/harness/records/2026-11-17-verification-layout.md) |
+| 추천 폼이 추가된 뒤 같은 그리드 행의 카드가 추출 버튼을 덮었다. | 브라우저에서 버튼을 실제로 누른다. 결과 카드를 별도 행에 놓아 해결했고 강제 클릭과 타임아웃 연장으로 검사를 통과시키지 않았다. [재현과 수정](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/harness/changes/video-005-groq-free.md) |
+| 단어 메타데이터가 없는 응답에 빈 품질 필드가 붙었다. | 고정 제공자 응답에서 정상화 결과까지 확인해 값이 있을 때만 필드를 보존한다. [전사 검수 회귀](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/harness/changes/transcript-review-v1.md) |
+
+출력 접수 직후 문구를 수정하면 이전 버전의 결과가 새 내용처럼 보일 수 있었습니다. 브라우저 검사에서 POST 응답을 보류하고 입력과 저장이 잠겼는지 확인한 뒤 응답을 돌려 실제 다운로드까지 진행합니다. [편집·출력 경쟁을 재현한 기록](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/harness/records/2026-11-17-complete-flow.md)
+
+업로드 검사에서는 발행 함수를 바꿨는데도 실제 워커와 대역이 동시에 동작했습니다. FastAPI가 라우트를 구성할 때 저장한 의존성이 남았기 때문입니다. 테스트 앱에서 해당 의존성을 교체해 외부 작업 발행 경로를 통제했습니다. SNS 강제 종료 실험에서도 상태 조회를 접수한 직후의 `unknown`을 최종 결과로 읽던 경쟁이 있었습니다. 재전송 횟수는 한 번으로 고정하고 조회 작업이 끝날 때까지 기다려 판정합니다. [업로드 검사](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/harness/records/2026-11-17-local-video-upload.md) · [실패 경로 실험](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/harness/records/2026-11-17-failure-path-plan.md)
 
 ## 검사 범위
 
@@ -49,7 +60,7 @@ docker compose -f compose.integration.yaml down --volumes
 
 VIDEO-003부터 같은 runner가 Playwright Chromium 브라우저 검사도 실행한다. 테스트 이미지에 Chromium·시스템 라이브러리를 설치하며 production 이미지에는 추가하지 않는다. 실제 영상 흐름과 오류 응답 대역을 분리해 새로고침·중복 제출·통신 오류·미리보기·다운로드를 검증한다.
 
-검증 페이지의 [화면 회귀 검사](https://github.com/Juhye0k/short-form/blob/main/tests/integration/test_shorts_verification.py)는 390·768·1440·1920px에서 가로 넘침·카드 겹침과 실제 사용 너비를 확인한다. 전체화면 진입·복귀, 새로고침 시 읽기 전용 조회, 표시 품질 미통과 시 SRT 다운로드 차단도 검사한다. 모바일 한 크기의 넘침 검사만으로는 공통 그리드 스타일 때문에 생기는 데스크톱 카드 겹침을 잡을 수 없었다. 원인과 수정 근거는 [작업 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-verification-layout)을 참고한다.
+검증 페이지의 [화면 회귀 검사](https://github.com/Juhye0k/short-form/blob/main/tests/integration/test_shorts_verification.py)는 390·768·1440·1920px에서 가로 넘침·카드 겹침과 실제 사용 너비를 확인한다. 전체화면 진입·복귀, 새로고침 시 읽기 전용 조회, 표시 품질 미통과 시 SRT 다운로드 차단도 검사한다. 모바일 한 크기의 넘침 검사만으로는 공통 그리드 스타일 때문에 생기는 데스크톱 카드 겹침을 잡을 수 없었다. 원인과 수정 근거는 [작업 기록](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/harness/records/2026-11-17-verification-layout.md)을 참고한다.
 
 ## CI와 검사 증거
 
@@ -61,7 +72,7 @@ GitHub Actions는 checks와 integration 작업을 실행한다. 통합 작업은
 
 ## 실패 검사와 실제 품질 평가
 
-실패 경로는 [FAIL-E2E-001](https://github.com/Juhye0k/short-form/wiki/05-development-failure-path-testing)에 따라 분석 request_id receipt·응답 유실 복원·도구 실패·중복 전달 검사를 구현했다. 결정적 실패 검사는 기존 integration에 포함한다. `uv run python scripts/run_failure_drills.py`는 생성한 격리 프로젝트에서만 실제 워커/API 종료를 검사하며 별도 수동 CI로 실행한다. 로컬 실행 결과·실패와 수정은 [통합 기록](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-17-main-integration)을 따른다. 자동 복구·실제 제공자 장애를 검증하는 기능은 아니다.
+실패 경로는 [FAIL-E2E-001](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/failure-path-testing.md)에 따라 분석 request_id receipt·응답 유실 복원·도구 실패·중복 전달 검사를 구현했다. 결정적 실패 검사는 기존 integration에 포함한다. `uv run python scripts/run_failure_drills.py`는 생성한 격리 프로젝트에서만 실제 워커/API 종료를 검사하며 별도 수동 CI로 실행한다. 로컬 실행 결과·실패와 수정은 [통합 기록](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/harness/records/2026-11-17-main-integration.md)을 따른다. 자동 복구·실제 제공자 장애를 검증하는 기능은 아니다.
 
 2단계는 출력 파일·실패·중복 처리를, 3단계는 사용자 흐름을, 4단계는 고정 영상의 추천 품질·비용을 추가한다. 실제 모델 평가는 일반 CI와 분리한다.
 

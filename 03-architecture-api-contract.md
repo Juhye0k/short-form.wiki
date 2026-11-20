@@ -10,12 +10,10 @@ UPLOAD-001은 `POST /assets/uploads`, raw 바이트 `PUT /assets/{id}/content`, 
 
 ## 전사 검수 API
 
-`GET /analyses/{id}/transcript-review`, `PUT /analyses/{id}/transcript-review/{segment_id}`, `GET /analyses/{id}/review-audio`를 추가했다. 조회·재생은 읽기 전용이며 판정은 전사·정책 버전과 revision으로 저장한다. 완료 전/버전·동시 저장 충돌은 409, 없는 분석·구간·음성은 404다. [입력·정책·경계](https://github.com/Juhye0k/short-form/wiki/05-development-transcript-review)를 따른다.
+`GET /analyses/{id}/transcript-review`, `PUT /analyses/{id}/transcript-review/{segment_id}`, `GET /analyses/{id}/review-audio`를 추가했다. 조회·재생은 읽기 전용이며 판정은 전사·정책 버전과 revision으로 저장한다. 완료 전/버전·동시 저장 충돌은 409, 없는 분석·구간·음성은 404다. [입력·정책·경계](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/transcript-review.md)를 따른다.
 
 
-[위키 홈](https://github.com/Juhye0k/short-form/wiki/Home) · [카테고리 목차](https://github.com/Juhye0k/short-form/wiki/03-architecture)
-
-인증 없는 localhost 개발 API다. `/docs`, `app/api/jobs.py`, `app/main.py`를 기준으로 한다.
+localhost 개발 API이며 Google 로그인을 켜면 세션과 자료 소유권을 검사한다. `/docs`, `app/api/jobs.py`, `app/main.py`를 기준으로 한다.
 
 | 메서드·경로 | 응답 | 의미 |
 |---|---|---|
@@ -39,6 +37,12 @@ UPLOAD-001은 `POST /assets/uploads`, raw 바이트 `PUT /assets/{id}/content`, 
 
 202는 완료가 아니다. 같은 요청을 다시 보내면 새 ID가 생긴다. 요청 중복 키는 아직 지원하지 않는다.
 
+아직 처리 중인 작업에서 `GET /jobs/{job_id}/download`를 호출하면 HTTP 409와 다음 본문이 돌아옵니다. 상태 URL을 다시 조회해 성공을 확인한 뒤 다운로드합니다.
+
+```json
+{"error":{"code":"RESULT_NOT_READY","message":"검증된 결과가 아직 없습니다."},"job_id":null}
+```
+
 ## 조회와 오류
 
 조회는 job_id, status, start_seconds, duration_seconds, UTC 시각 네 종류, error, result, download_url을 반환한다. 미완료 result/download_url은 null이다. 성공 result는 media와 checks이며 길이·영상·음성 유지·디코딩·원본 보존 검사만 공개한다. URL·서버 경로·관리 사유는 반환하지 않는다.
@@ -49,7 +53,7 @@ UPLOAD-001은 `POST /assets/uploads`, raw 바이트 `PUT /assets/{id}/content`, 
 - 409: RESULT_NOT_READY. 실패한 작업도 다운로드할 수 없다.
 - 410: RESULT_UNAVAILABLE. 파일이 없거나 저장 루트 밖이면 제공하지 않는다.
 
-영상 실패는 조회 HTTP 200 안의 status=failed와 error로 표현한다. 접수 HTTP 성공과 작업 성공을 구분한다. [실행 예시](https://github.com/Juhye0k/short-form/wiki/05-development-async-video-jobs), [상태 계약](https://github.com/Juhye0k/short-form/wiki/03-architecture-data-and-jobs).
+영상 실패는 조회 HTTP 200 안의 status=failed와 error로 표현한다. 접수 HTTP 성공과 작업 성공을 구분한다. [실행 예시](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/async-video-jobs.md), [상태 계약](https://github.com/Juhye0k/short-form/blob/main/wiki/03-architecture/data-and-jobs.md).
 
 웹 파일 업로드·자막 편집·사용자별 자료 소유권은 로컬 구현했다. 아래 추가 계약과 [업로드](https://github.com/Juhye0k/short-form/wiki/05-development-local-video-upload)·[전체 흐름](https://github.com/Juhye0k/short-form/wiki/05-development-complete-flow)·[인증/자료 관리](https://github.com/Juhye0k/short-form/wiki/05-development-user-auth-data)를 따른다. 운영 배포는 별도 검증한다.
 ## VIDEO-004 추천 API 추가
@@ -68,15 +72,15 @@ UPLOAD-001은 `POST /assets/uploads`, raw 바이트 `PUT /assets/{id}/content`, 
 
 `POST /analyses`는 선택 UUID `request_id`를 지원한다. 같은 사용자·같은 입력은 기존 분석을 반환하고 다른 입력이면 409다. 웹은 전송 전에 번호를 저장하고 응답 유실·새로고침 시 조회로 복원한다. receipt는 7일이며 만료 후 재접수하지 않는다. 설정 검증과 신규 분석/receipt 저장은 하나의 DB 트랜잭션이며 외부 호출은 없다. 발행 이후 강제 종료는 자동 재발행하지 않고 관리자 절차를 따른다.
 
-`POST /analyses`의 `mode`는 `transcription` 또는 `recommendation`이며 API 생략 기본값은 기존 호환을 위해 recommendation이다. 웹은 transcription을 기본 선택한다. 전사 전용은 LLM을 호출하지 않고 `TRANSCRIBED` 또는 `NO_SPEECH`로 완료한다. 추천 제공자 none일 때 recommendation 요청은 DB 작업 생성 전 `503 RECOMMENDATION_DISABLED`로 거절한다.
+`POST /analyses`의 `mode`는 `transcription` 또는 `recommendation`이며 API 생략 기본값은 기존 호환을 위해 recommendation이다. 화면에서 전사만 요청하려면 transcription을 선택한다. 전사 전용은 LLM을 호출하지 않고 `TRANSCRIBED` 또는 `NO_SPEECH`로 완료한다. 추천 제공자 none일 때 recommendation 요청은 DB 작업 생성 전 `503 RECOMMENDATION_DISABLED`로 거절한다.
 
 `GET /analyses/{id}/transcript`는 `analysis_id`, `asset_id`, `version`, `segments`를 반환한다. 각 구간은 `id/start_ms/end_ms/text`다. 분석 성공 시와 후보 제안·채점에서 실패했더라도 성공한 전사가 저장된 경우에 읽을 수 있다. 전사에 도달하지 못했거나 전사에서 실패한 분석은 409, 분석 또는 저장 전사가 없으면 404다. 표시 자막과 SRT 조회에도 같은 기준을 적용한다. 조회는 전사 선점이나 외부 호출을 만들지 않는다. [전사 설정과 실행](https://github.com/Juhye0k/short-form/wiki/05-development-groq-free-ai).
 
-추천 접수 발행 실패도 추적 가능한 202 리소스를 반환하며 조회 상태는 failed/DISPATCH_FAILED다. 같은 URL의 별도 분석 접수는 별도 자산을 만들며, 기존 파일 재사용은 asset_id를 명시한다. 인증·사용자별 소유권 검사는 아직 없으므로 로컬에서만 사용한다.
+추천 접수 발행 실패도 추적 가능한 202 리소스를 반환하며 조회 상태는 failed/DISPATCH_FAILED다. 같은 URL의 별도 분석 접수는 별도 자산을 만들며, 기존 파일 재사용은 asset_id를 명시한다. 인증 활성 환경에서는 계정 소유권을 검사한다.
 
 ## 표시 자막 API
 
-`GET /analyses/{id}/subtitles`는 원본 전사와 별개인 표시 cues·정책 버전·검토 사유를, `GET /analyses/{id}/subtitles.srt`는 같은 cues의 UTF-8 SRT를 반환한다. 완료 전 409, 원본 시간 기준이며 후보 MP4 시각으로 이동하지 않는다. 전사·작업 생성·외부 호출을 하지 않는다. [상세 계약](https://github.com/Juhye0k/short-form/wiki/05-development-subtitle-segmentation).
+`GET /analyses/{id}/subtitles`는 원본 전사와 별개인 표시 cues·정책 버전·검토 사유를, `GET /analyses/{id}/subtitles.srt`는 같은 cues의 UTF-8 SRT를 반환한다. 완료 전 409, 원본 시간 기준이며 후보 MP4 시각으로 이동하지 않는다. 전사·작업 생성·외부 호출을 하지 않는다. [상세 계약](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/subtitle-segmentation.md).
 
 ### 후보 편집과 출력
 

@@ -1,1 +1,0 @@
-[위키 홈](https://github.com/Juhye0k/short-form/wiki) · [현재 현황](https://github.com/Juhye0k/short-form/wiki/07-governance-status) · [문서 작성 규칙](https://github.com/Juhye0k/short-form/wiki/07-governance-document-guide)
