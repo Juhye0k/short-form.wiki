@@ -121,6 +121,7 @@
 - [편집 완료본의 YouTube 게시 검증](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-sns-final-output-validation)
 - [ 기존 실행 환경 복구](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-flow-runtime)
 - [중단된 실행 환경과 실제 검증 재개](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-19-flow-resume)
+- [쇼츠 제작 화면과 사용자 흐름](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-20-project-workspace)
 
 </details>
 
