@@ -46,12 +46,13 @@
 | 기록 ID | 문제·작업 | 결과 상태 | Wiki 게시 |
 |---|---|---|---|
 | FLOW-WEB-002 | [쇼츠 제작 화면과 사용자 흐름](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-20-project-workspace) | 홈·프로젝트 재개·후보 미리보기·출력과 게시 연결 | 게시 여부는 완료 보고 참조 |
+| 2026-11-20 | [워크트리 변경 통합](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-20-worktree-consolidation) | Groq 오류 추적과 원본 자막 구간 지정 통합 | 저장소 문서 |
 | FLOW-RESUME-001 | [중단된 실행 환경과 실제 검증 재개](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-19-flow-resume) | 개발 환경 복구·사용자 검수 후 파일 검증, 실제 게시 대기 | 게시 여부는 완료 보고 참조 |
 | FLOW-RUNTIME-003 | [기존 실행 환경 복구와 데이터 보존](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-flow-runtime) | main·0009·양쪽 서비스 확인, 기존 테이블 19개 보존 대조 | 게시 여부는 완료 보고 참조 |
 | FLOW-CAPTION-003 | [화면 정렬 자막을 웹 편집기에 연결](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-flow-caption-web) | 고정 34개 초안 재현, 자동 정렬·조건부 저장 연결 | 게시 여부는 완료 보고 참조 |
 | FLOW-LAYOUT-003 | [원본 화면을 보존하는 세로 출력](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-flow-output-layout) | 별도 자막 띠·확인 구간 처리·이전 파일 호환 | 게시 여부는 완료 보고 참조 |
 | FLOW-E2E-003 | [원음 확인부터 최종 다운로드까지](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-final-output-e2e) | 실제 MP4 969프레임에서 원본 자막 구간의 중복 해소 확인, SRT 검수 자막 34개 보존 | 게시 여부는 완료 보고 참조 |
-| FLOW-SNS-003 | [편집 완료본의 YouTube 게시 검증](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-sns-final-output-validation) | 미리보기·승인 합성 검사, 실제 게시와 추가 입력 검증 대기 | 게시 여부는 완료 보고 참조 |
+| FLOW-SNS-003 | [편집 완료본의 YouTube 게시 검증](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-sns-final-output-validation) | 실제 비공개 Shorts 게시·처리·분류 확인, 승인 제목과 불일치 | 게시 여부는 완료 보고 참조 |
 | CAPTION-ALIGN-002 | [화면 관측과 단어 시작 시각으로 표시 정렬](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-caption-alignment) | 동일 기준선에서 문구 7/208·구간별 7/208, 원음 확인 대기 | 게시 여부는 완료 보고 참조 |
 | CAPTION-OCR-001 | [원본 자막 기반 평가·단어 시각 초안](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-source-caption-loop) | 기본 400개 통과, 문구 개선·구간별 정렬 미달로 자동 채택 거부 | 게시 여부는 완료 보고 참조 |
 | DOCS-READ-001 | [위키 가독성과 읽는 순서 개선](https://github.com/Juhye0k/short-form/wiki/05-development-harness-records-2026-11-18-wiki-readability) | 핵심 요약·과정·현재/과거 분리, 로컬 검사 통과 | 게시됨 |
