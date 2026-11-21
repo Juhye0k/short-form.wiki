@@ -1,17 +1,20 @@
 # 개발 환경 점검과 장애 대응
 
-> 장애가 나면 API·DB·Redis·워커 중 어디서 멈췄는지 먼저 구분합니다. 증상별 확인 순서와 자료를 보존하는 정리 방법, 수동 중단 처리의 조건을 안내합니다.
-
-장애가 나면 API·DB·Redis·워커 중 어디에서 멈췄는지 먼저 구분한다. 상태 조회 오류를 업무 실패로 확정하거나 실행 중인 작업을 다시 보내지 말고, 아래 순서로 증거를 확인한다.
-
+화면에서 결과가 보이지 않으면 API의 생존·준비 응답과 워커 로그를 차례로 확인합니다. 조회 연결이 끊긴 경우에는 같은 작업 번호를 조회하고, 실행 중단을 확인한 뒤에만 수동 상태 변경을 적용합니다.
 
 ## 기본 확인 순서
 
-1. `docker info`로 Docker Linux 엔진을 확인한다.
-2. `docker compose ps`로 컨테이너 상태를 확인한다.
-3. `/health/live`와 `/health/ready`를 구분해 호출한다.
-4. `docker compose logs --tail=100 api worker postgres redis`로 해당 시간의 로그를 본다.
-5. 수정 후 같은 점검과 필요한 통합 검사를 다시 수행한다.
+개발 저장소 루트의 PowerShell에서 실행합니다.
+
+```powershell
+docker info
+docker compose ps
+curl.exe -i http://localhost:8000/health/live
+curl.exe -i http://localhost:8000/health/ready
+docker compose logs --tail=100 api worker postgres redis
+```
+
+Docker 엔진과 컨테이너가 실행 중이고 두 HTTP 응답이 200이면 API가 실행 중이며 DB·Redis에 연결됩니다. 영상이 여전히 처리되지 않으면 작업 번호와 워커 로그를 대조합니다. 조치 후 같은 명령으로 상태를 확인합니다.
 
 ## 증상별 대응
 
@@ -27,9 +30,9 @@
 
 ## 데이터와 정리
 
-일반 종료는 `docker compose down`이다. 데이터 볼륨은 유지한다. 원인 확인 없이 볼륨 삭제·DB 초기화·대기열 전체 비우기를 복구 수단으로 사용하지 않는다.
+일반 종료는 `docker compose down`입니다. 데이터 볼륨은 유지합니다. 원인 확인 없이 볼륨 삭제·DB 초기화·대기열 전체 비우기를 복구 수단으로 사용하지 않습니다.
 
-진단 테스트는 `shortform-diagnostic-worker`라는 임시 컨테이너와 결과 키를 사용할 수 있다. 테스트가 중단됐다면 해당 컨테이너인지 확인한 뒤 중지·제거한다. 일반 업무 환경에 이 점검 절차를 그대로 적용하지 않는다.
+진단 테스트는 `shortform-diagnostic-worker`라는 임시 컨테이너와 결과 키를 사용할 수 있습니다. 테스트가 중단됐다면 해당 컨테이너인지 확인한 뒤 중지·제거합니다. 일반 업무 환경에 이 점검 절차를 그대로 적용하지 않습니다.
 
 ## 현재 복구의 한계
 
@@ -39,11 +42,11 @@
 
 ## 장애 기록 항목
 
-시각(UTC 저장·필요 시 KST 표시), 커밋, 서비스, 수행 명령, 비밀값을 제거한 오류, 영향, 조치, 재검증 결과를 남긴다. 원본 영상·접속 문자열을 공개 이슈나 로그에 붙이지 않는다.
+시각(UTC 저장·필요 시 KST 표시), 커밋, 서비스, 수행 명령, 비밀값을 제거한 오류, 영향, 조치, 재검증 결과를 남깁니다. 원본 영상·접속 문자열을 공개 이슈나 로그에 붙이지 않습니다.
 
 ## 비동기 작업이 멈춘 경우
 
-VIDEO-002의 pending/running은 자동 실패 감지 대상이 아니다. [실행 중단 확인과 수동 실패 처리](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/async-video-jobs.md)를 따른다. queued는 대기열·워커 상태를 먼저 확인하고 임의 실패 처리하지 않는다.
+VIDEO-002의 pending/running은 자동 실패 감지 대상이 아닙니다. [실행 중단 확인과 수동 실패 처리](https://github.com/Juhye0k/short-form/blob/main/wiki/05-development/async-video-jobs.md)를 따릅니다. queued는 대기열·워커 상태를 먼저 확인하고 임의 실패 처리하지 않습니다.
 
 <details>
 <summary>작성 시점과 상태 이력</summary>

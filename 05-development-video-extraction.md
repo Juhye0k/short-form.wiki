@@ -1,22 +1,23 @@
 # 링크에서 10초 영상 추출 — 실행과 하네스
 
-> 공개 링크에서 지정한 10초 구간을 원본을 보존하며 추출합니다. CLI 실행, 입력 제한, FFmpeg 검사와 실패 코드를 읽는 방법을 안내합니다.
+자를 위치를 이미 알고 있다면 공개 YouTube 단일 영상이나 MP4 링크에서 시작 시각을 지정합니다. 데이터베이스 없이 10초 MP4를 만들고, 길이와 영상·음성 트랙을 검사한 뒤 원본을 보존합니다.
 
+<a name="이번에-해결하는-문제"></a>
 
-## 이번에 해결하는 문제
+## 어떤 입력에서 먼저 사용할까요?
 
-AI 추천에 앞서 영상 입력·추출·검사의 결과를 신뢰할 수 있어야 한다. 첫 구현은 공개 YouTube 단일 영상 또는 MP4 직접 링크와 시작 시간을 받아 10초 MP4를 출력한다. 시작 시각을 알고 있다면 DB 없이 이 명령으로 추출할 수 있다. 후보 추천과 편집은 [제작실](https://github.com/Juhye0k/short-form/wiki/05-development-complete-flow)에서 진행한다.
+AI 추천에 앞서 영상 입력·추출·검사의 결과를 신뢰할 수 있어야 합니다. 첫 구현은 공개 YouTube 단일 영상 또는 MP4 직접 링크와 시작 시간을 받아 10초 MP4를 출력합니다. 시작 시각을 알고 있다면 DB 없이 이 명령으로 추출할 수 있습니다. 후보 추천과 편집은 [제작실](https://github.com/Juhye0k/short-form/wiki/05-development-complete-flow)에서 진행합니다.
 
 ## 준비와 실행
 
-Python 3.12와 uv 외에 FFmpeg·FFprobe 실행 파일이 필요하다. YouTube는 Deno도 필요하다. Python 패키지는 `uv sync --locked`로 설치하며 `yt-dlp[default]`에 포함된 EJS를 사용한다. 실행 중 원격 EJS 컴포넌트를 자동 다운로드하지 않는다.
+Python 3.12와 uv 외에 FFmpeg·FFprobe 실행 파일이 필요합니다. YouTube는 Deno도 필요합니다. Python 패키지는 `uv sync --locked`로 설치하며 `yt-dlp[default]`에 포함된 EJS를 사용합니다. 실행 중 원격 EJS 컴포넌트를 자동 다운로드하지 않습니다.
 
-- Windows: [FFmpeg 다운로드 안내](https://ffmpeg.org/download.html)의 Windows 빌드에서 FFmpeg·FFprobe를 준비하고 [Deno 설치 안내](https://docs.deno.com/runtime/getting_started/installation/)에 따라 Deno를 설치한다. 실행 파일의 폴더를 PATH에 추가한다.
-- Windows에서는 PATH를 먼저 검색하고, 없으면 `.tmp/tools/ffmpeg/<빌드 폴더>/bin/ffmpeg.exe`·`ffprobe.exe`와 `.tmp/tools/deno/deno.exe`를 찾는다. FFmpeg 빌드 폴더가 여러 개면 임의 선택하지 않고 PATH 설정을 요구한다. 이 작업 공간에는 준비되어 있으나 새로 복제하면 `.tmp/tools`가 없으므로 별도 설치해야 한다. 시스템 PATH·PowerShell 실행 정책은 바꾸지 않는다.
-- Ubuntu: FFmpeg 패키지를 설치한다. 일반 CI는 YouTube에 접속하지 않으므로 Deno가 필요 없다.
-- `ffmpeg -version`, `ffprobe -version`, `deno --version`으로 확인한다. 도구가 없으면 `TOOL_MISSING`으로 실패하며 검사에서 자동으로 건너뛰지 않는다.
+- Windows: [FFmpeg 다운로드 안내](https://ffmpeg.org/download.html)의 Windows 빌드에서 FFmpeg·FFprobe를 준비하고 [Deno 설치 안내](https://docs.deno.com/runtime/getting_started/installation/)에 따라 Deno를 설치합니다. 실행 파일의 폴더를 PATH에 추가합니다.
+- Windows에서는 PATH를 먼저 검색하고, 없으면 `.tmp/tools/ffmpeg/<빌드 폴더>/bin/ffmpeg.exe`·`ffprobe.exe`와 `.tmp/tools/deno/deno.exe`를 찾습니다. FFmpeg 빌드 폴더가 여러 개면 임의 선택하지 않고 PATH 설정을 요구합니다. 이 작업 공간에는 준비되어 있으나 새로 복제하면 `.tmp/tools`가 없으므로 별도 설치해야 합니다. 시스템 PATH·PowerShell 실행 정책은 바꾸지 않습니다.
+- Ubuntu: FFmpeg 패키지를 설치합니다. 일반 CI는 YouTube에 접속하지 않으므로 Deno가 필요 없습니다.
+- `ffmpeg -version`, `ffprobe -version`, `deno --version`으로 확인합니다. 도구가 없으면 `TOOL_MISSING`으로 실패하며 검사에서 자동으로 건너뛰지 않습니다.
 
-저장소 루트에서 실행한다.
+저장소 루트에서 실행합니다.
 
 ```powershell
 uv sync --locked
@@ -25,7 +26,7 @@ uv run python -m app.cli.extract_clip --url "https://www.youtube.com/watch?v=aqz
 uv run python scripts/verify.py
 ```
 
-링크의 쿼리에 `&` 등이 있으므로 URL 전체를 따옴표로 감싼다. `--start`는 초 단위 소수이며 URL의 `t` 값보다 명시한 시작 시간이 기준이다. 성공 종료 코드는 0, 실패는 1이다. 잘못된 CLI 인자는 stderr에 JSON으로 알리고, 정상 파싱된 실행의 결과는 stdout과 결과 파일에 기록한다. 저장소에 쓸 권한이 없으면 결과 파일 대신 stderr/stdout 오류만 남을 수 있다.
+링크의 쿼리에 `&` 등이 있으므로 URL 전체를 따옴표로 감쌉니다. `--start`는 초 단위 소수이며 URL의 `t` 값보다 명시한 시작 시간이 기준입니다. 성공 종료 코드는 0, 실패는 1입니다. 잘못된 CLI 인자는 stderr에 JSON으로 알리고, 정상 파싱된 실행의 결과는 stdout과 결과 파일에 기록합니다. 저장소에 쓸 권한이 없으면 결과 파일 대신 stderr/stdout 오류만 남을 수 있습니다.
 
 ## 모듈 연결
 
@@ -39,9 +40,9 @@ app.cli.extract_clip                 입력 파싱·종료 코드
     → 검증된 파일 확정·result.json
 ```
 
-`adapters.process`는 인자 배열 실행, 시간 제한, 하위 프로세스 종료와 다운로드 작업 공간 크기 검사를 담당한다. Windows에서는 psutil로 자식부터 종료하고 종료 여부를 확인하며, Linux에서는 독립 프로세스 그룹에 종료 신호를 보낸다. [psutil 공식 안내](https://psutil.readthedocs.io/stable/index.html)를 참고한다. Celery 워커와는 별개인 **로컬 하위 프로세스**다. PostgreSQL·Redis·Celery 없이 동작하고 추후 워커가 같은 서비스를 호출할 수 있다.
+`adapters.process`는 인자 배열 실행, 시간 제한, 하위 프로세스 종료와 다운로드 작업 공간 크기 검사를 담당합니다. Windows에서는 psutil로 자식부터 종료하고 종료 여부를 확인하며, Linux에서는 독립 프로세스 그룹에 종료 신호를 보냅니다. [psutil 공식 안내](https://psutil.readthedocs.io/stable/index.html)를 참고합니다. Celery 워커와는 별개인 **로컬 하위 프로세스**다. PostgreSQL·Redis·Celery 없이 동작하고 추후 워커가 같은 서비스를 호출할 수 있습니다.
 
-하네스는 이 서비스와 구분한다. **AGENTS.md → 위 계약 → tests → scripts/verify.py → CI → 실패 회귀 검사**가 개발 하네스다. 테스트 실패를 고치는 주체는 개발자 또는 코딩 에이전트이며, 자동 수정 에이전트는 구현하지 않았다.
+하네스는 이 서비스와 구분합니다. **AGENTS.md → 위 계약 → tests → scripts/verify.py → CI → 실패 회귀 검사**가 개발 하네스입니다. 테스트 실패를 고치는 주체는 개발자 또는 코딩 에이전트이며, 자동 수정 에이전트는 구현하지 않았습니다.
 
 ## 입력·출력 계약
 
@@ -59,9 +60,9 @@ app.cli.extract_clip                 입력 파싱·종료 코드
 | 원본 | 별도 경로 보존·처리 전후 SHA-256 비교·기존 파일 덮어쓰기 거부 |
 | 공개 | 모든 검사 통과 후에만 최종 출력 경로 생성 |
 
-직접 다운로드는 목적지의 공개 IP를 확인하고 해당 IP에 연결한다. 리디렉션에서도 같은 검사를 반복하며 프록시 환경 변수로 우회하지 않는다. 포트는 HTTP/HTTPS 기본 포트 범위만 허용한다. FFmpeg에는 로컬 MP4/WebM 컨테이너만 전달하고 외부 네트워크 프로토콜을 허용하지 않는다.
+직접 다운로드는 목적지의 공개 IP를 확인하고 해당 IP에 연결합니다. 리디렉션에서도 같은 검사를 반복하며 프록시 환경 변수로 우회하지 않습니다. 포트는 HTTP/HTTPS 기본 포트 범위만 허용합니다. FFmpeg에는 로컬 MP4/WebM 컨테이너만 전달하고 외부 네트워크 프로토콜을 허용하지 않습니다.
 
-YouTube는 영상·음성 합산 다운로드량과 병합 중 작업 공간도 제한한다. 병합 전후 파일이 동시에 존재하면 실제 완성 파일이 500MiB 미만이어도 제한에 걸릴 수 있다. 도구 단계별 제한이며 실행 전체를 300초로 보장하는 뜻은 아니다.
+YouTube는 영상·음성 합산 다운로드량과 병합 중 작업 공간도 제한합니다. 병합 전후 파일이 동시에 존재하면 실제 완성 파일이 500MiB 미만이어도 제한에 걸릴 수 있습니다. 도구 단계별 제한이며 실행 전체를 300초로 보장하는 뜻은 아닙니다.
 
 ```text
 .artifacts/video-runs/<실행 ID>/
@@ -71,9 +72,11 @@ YouTube는 영상·음성 합산 다운로드량과 병합 중 작업 공간도 
   result.json   실행 단계·오류·길이·트랙·검사·원본 해시·도구 버전·시간
 ```
 
-결과 확정에는 같은 파일시스템의 하드 링크를 사용해 기존 경로를 교체하지 않는다. 로컬 NTFS/Linux 파일시스템을 대상으로 하며 이를 지원하지 않는 저장장치에서는 `IO_FAILED`로 실패한다. 원본·결과는 자동 만료하지 않으며 디스크 사용량을 확인해 사용자가 정리한다. `.artifacts`와 `.tmp`는 Git에서 제외된다. URL·쿼리·도구 원본 로그는 결과 JSON에 기록하지 않는다. 결과에는 로컬 경로가 있으므로 공개 공유 전 제거한다.
+결과 확정에는 같은 파일시스템의 하드 링크를 사용해 기존 경로를 교체하지 않습니다. 로컬 NTFS/Linux 파일시스템을 대상으로 하며 이를 지원하지 않는 저장장치에서는 `IO_FAILED`로 실패합니다. 원본·결과는 자동 만료하지 않으며 디스크 사용량을 확인해 사용자가 정리합니다. `.artifacts`와 `.tmp`는 Git에서 제외됩니다. URL·쿼리·도구 원본 로그는 결과 JSON에 기록하지 않습니다. 결과에는 로컬 경로가 있으므로 공개 공유 전 제거합니다.
 
-## 오류 읽기
+<a name="오류-읽기"></a>
+
+## 실패 코드로 원인 찾기
 
 | 코드 | 의미 |
 |---|---|
@@ -88,13 +91,13 @@ YouTube는 영상·음성 합산 다운로드량과 병합 중 작업 공간도 
 | OUTPUT_INVALID | 출력 길이·트랙·원본 보존 검사 실패 |
 | OUTPUT_CONFLICT / IO_FAILED | 기존 경로 충돌 / 파일 접근·저장 실패 |
 
-`stage`와 `error.code`를 함께 본다. 실패한 작업을 자동 재시도하지 않는다. YouTube 접근 제한을 로그인·쿠키로 우회하지 않으며, 공개 영상도 공급자 변경·지역·요청 제한에 따라 실패할 수 있다.
+`stage`와 `error.code`를 함께 봅니다. 실패한 작업을 자동 재시도하지 않습니다. YouTube 접근 제한을 로그인·쿠키로 우회하지 않으며, 공개 영상도 공급자 변경·지역·요청 제한에 따라 실패할 수 있습니다.
 
 ## 검증과 기록
 
-기본 검사는 외부 영상에 접속하지 않는다. 테스트가 빨강 10초 + 파랑 10초와 음성 신호를 생성하고, 7.5초부터 추출한 영상의 색상 전환이 클립 2.5초 지점에 나타나는지 확인한다. 길이·트랙·무음·원본 해시·오류·시간 초과·하위 프로세스 종료·주소 차단·다운로드 한도를 함께 검사한다. 실제 YouTube는 downloader 대역으로 계약을 검사하고 수동 외부 실행을 별도로 기록한다.
+기본 검사는 외부 영상에 접속하지 않습니다. 테스트가 빨강 10초 + 파랑 10초와 음성 신호를 생성하고, 7.5초부터 추출한 영상의 색상 전환이 클립 2.5초 지점에 나타나는지 확인합니다. 길이·트랙·무음·원본 해시·오류·시간 초과·하위 프로세스 종료·주소 차단·다운로드 한도를 함께 검사합니다. 실제 YouTube는 downloader 대역으로 계약을 검사하고 수동 외부 실행을 별도로 기록합니다.
 
-VIDEO-001은 사용자 요청과 승인된 계획을 기준으로 구현했다. 원본 프롬프트/비공개 내부 추론은 저장하지 않는다. 도구 버전과 처리 시간은 실행 결과에서 관측한 값이며 모델 비용은 수집하지 않았다. 공개 샘플 실행 증거와 미실행 인프라 검사는 [현황 기록](https://github.com/Juhye0k/short-form/wiki/07-governance-status)에 남긴다. 로컬 커밋과 원격 CI·Wiki 게시 여부는 구분한다.
+VIDEO-001은 사용자 요청과 승인된 계획을 기준으로 구현했습니다. 원본 프롬프트/비공개 내부 추론은 저장하지 않습니다. 도구 버전과 처리 시간은 실행 결과에서 관측한 값이며 모델 비용은 수집하지 않았습니다. 공개 샘플 실행 증거와 미실행 인프라 검사는 [현황 기록](https://github.com/Juhye0k/short-form/wiki/07-governance-status)에 남깁니다. 로컬 커밋과 원격 CI·Wiki 게시 여부는 구분합니다.
 
 <details>
 <summary>작성 시점과 상태 이력</summary>

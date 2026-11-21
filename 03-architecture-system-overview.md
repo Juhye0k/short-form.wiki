@@ -1,13 +1,29 @@
 # 시스템 구조와 책임 경계
 
-> 웹에서 영상의 5초 지점부터 10초를 잘라 달라고 요청하면 브라우저에는 먼저 작업 번호가 돌아옵니다. 그 시점에 페이지를 닫아도 영상 처리는 워커에서 계속됩니다. 다시 열었을 때 어느 파일을 내려받을 수 있는지는 PostgreSQL에 저장한 작업 상태로 판단합니다.
+원본의 5초 지점부터 10초를 잘라 달라고 요청하면 FastAPI는 작업 번호를 먼저 돌려줍니다. 백그라운드에서 실행하는 워커가 영상을 처리하고, 브라우저는 PostgreSQL에 저장된 작업 상태를 조회해 다운로드 가능 여부를 확인합니다.
 
+그림에서 작업 번호가 Redis를 거치는 경로와, 영상 파일이 저장 볼륨을 거치는 경로를 나눠 보세요.
 
 ![영상 요청을 처리하는 API, 대기열, 워커와 저장소](https://raw.githubusercontent.com/Juhye0k/short-form/main/docs/architecture.png)
+
+*그림 1. Redis는 작업 번호를 전달하고, 워커는 공유 저장 볼륨에서 영상 파일을 처리합니다.*
 
 [확대 가능한 구성도](https://github.com/Juhye0k/short-form/blob/main/docs/architecture.svg)
 
 ## 10초 추출 요청은 어디를 거치나
+
+상태는 PostgreSQL에 저장합니다. DB에서 대기 중 상태를 선점한 워커만 실행할 수 있습니다.
+
+```mermaid
+flowchart TD
+    P["pending · 접수 저장"] -->|"전달 성공"| Q["queued · 대기"]
+    Q -->|"DB에서 선점"| R["running · 처리 중"]
+    R -->|"영상 검사 통과"| S["succeeded · 다운로드 가능"]
+    P -->|"전달 실패 또는 중단 확인"| F["failed · 실패 기록"]
+    R -->|"처리 실패 또는 중단 확인"| F
+```
+
+*그림 2. 발행과 실행 사이의 상태 전이입니다. 처리 중 워커가 사라지면 운영자가 중단을 확인하기 전까지 running이 남을 수 있습니다.*
 
 1. **접수.** FastAPI가 `POST /jobs/video-extractions` 요청의 입력을 검사하고 작업을 DB에 저장합니다. Redis에 작업 번호를 전달하면 상태를 대기 중(`queued`)으로 기록하고 HTTP 202와 작업 번호를 돌려줍니다. 브라우저는 이 번호로 진행 상태를 조회합니다.
 2. **실행.** Celery는 대기열에서 작업을 받아 실행하는 도구입니다. 영상 워커는 받은 번호로 DB 행을 잠그고, 대기 중인 작업을 실행 중(`running`)으로 바꾼 뒤 잠금을 풉니다. 같은 메시지가 두 번 도착해도 이 전환에 성공한 워커만 FFmpeg로 영상을 자릅니다.
@@ -49,4 +65,4 @@
 
 현재 개발용 Compose는 한 호스트에서 API와 워커가 같은 파일 볼륨을 사용합니다. 준비 상태 API는 PostgreSQL과 Redis의 연결을 확인합니다. 워커가 실제로 메시지를 받아 파일을 만드는 과정은 별도 통합 검사에서 확인합니다. [검증 절차](https://github.com/Juhye0k/short-form/wiki/05-development-harness-verification)
 
-사용자가 늘면 먼저 API 응답 시간과 큐별 대기 시간을 따로 측정해야 합니다. 인코딩 대기가 길다면 영상 워커 증설을 검토할 수 있습니다. 여러 호스트에 나누려면 다른 호스트의 워커도 같은 원본과 결과를 읽을 수 있도록 객체 저장소 등 공유 방식을 먼저 정해야 합니다. GPU 도입은 분석 병목을 확인한 뒤의 선택이며, 운영 배포·백업·모니터링도 남아 있습니다. [기술 선택 근거](https://github.com/Juhye0k/short-form/wiki/03-architecture-system-overview) · [운영 준비와 비용](https://github.com/Juhye0k/short-form/blob/main/wiki/06-operations/deployment-and-cost.md) · [구현 현황](https://github.com/Juhye0k/short-form/wiki/07-governance-status)
+사용자가 늘면 먼저 API 응답 시간과 큐별 대기 시간을 따로 측정해야 합니다. 인코딩 대기가 길다면 영상 워커 증설을 검토할 수 있습니다. 여러 호스트에 나누려면 다른 호스트의 워커도 같은 원본과 결과를 읽을 수 있도록 객체 저장소 등 공유 방식을 먼저 정해야 합니다. GPU 도입은 분석 병목을 확인한 뒤의 선택이며, 운영 배포·백업·모니터링도 남아 있습니다. [작업 대기열 기술 선택](https://github.com/Juhye0k/short-form/wiki/04-decisions-adr-003-redis-celery) · [운영 준비와 비용](https://github.com/Juhye0k/short-form/blob/main/wiki/06-operations/deployment-and-cost.md) · [구현 현황](https://github.com/Juhye0k/short-form/wiki/07-governance-status)
