@@ -22,7 +22,7 @@ uv run python scripts/build_wiki.py --output .tmp/wiki-preview
 
 ## Wiki 직접 편집 이력
 
-2026-11-21 공개 글 21편과 사이드바를 Wiki 전용 저장소에서 직접 개편했습니다. 시작 판본은 `78f3c57`입니다. 기술 원본은 코드 저장소에 따로 있으므로 다음 원본 기반 게시 전에 변경 내용을 원본에 동기화해야 합니다.
+2026-11-21 공개 글 21편과 사이드바를 Wiki 전용 저장소에서 직접 개편했습니다. 시작 판본은 `78f3c57`, 개편 커밋은 `2c46017`입니다. 기술 원본은 코드 저장소에 따로 있으므로 다음 원본 기반 게시 전에 이 커밋의 변경 내용을 원본에 동기화해야 합니다.
 
 이 페이지의 [변경 이력](https://github.com/Juhye0k/short-form/wiki/07-governance-document-guide/_history)에서 개편 커밋을 확인할 수 있습니다.
 
